@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GlyphForge</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { min-width: 380px; max-width: 600px; }
+</style>
+
+  <style>
+    :root {
+      --gf-bg: #050712;
+      --gf-card: #101321;
+      --gf-border: #262a3c;
+      --gf-accent: #7b5cff;
+      --gf-accent-soft: rgba(123, 92, 255, 0.25);
+      --gf-accent-strong: #ff4fa3;
+      --gf-text: #f4f5ff;
+      --gf-muted: #9da2c7;
+      --gf-symbol-bg: #181b2b;
+      --gf-radius: 10px;
+      --gf-transition-fast: 120ms ease-out;
+      --gf-shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: radial-gradient(circle at top left, #1f1536 0, #050712 55%, #020309 100%);
+      color: var(--gf-text);
+    }
+
+    /* Header / logo */
+    .gf-header {
+      padding: 16px 20px 8px;
+      display: flex;
+      justify-content: center;
+    }
+    .gf-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .gf-logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,0.12);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.05),
+        0 0 18px rgba(123,92,255,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, #ffe6f6 10%, #15172a 65%, #070814 100%);
+    }
+    .gf-logo-g {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gf-accent-strong);
+      text-shadow:
+        0 0 8px rgba(255,79,163,0.8),
+        0 0 16px rgba(123,92,255,0.9);
+    }
+    .gf-logo-text { display: flex; flex-direction: column; gap: 2px; }
+    .gf-name {
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+    .gf-tagline { font-size: 12px; color: var(--gf-muted); }
+
+    /* Layout */
+    .gf-main {
+      display: flex;
+      justify-content: center;
+      padding: 0 16px 16px;
+    }
+    .gf-panel {
+      width: 100%;
+      max-width: 1180px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: var(--gf-shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      overflow: hidden;
+    }
+    .gf-panel-left,
+    .gf-panel-right {
+      padding: 16px 18px 18px;
+    }
+    .gf-panel-left {
+      border-right: 1px solid rgba(255,255,255,0.06);
+      background: radial-gradient(circle at top, rgba(123,92,255,0.18), transparent 60%);
+    }
+    .gf-panel-right {
+      background: radial-gradient(circle at top right, rgba(255,79,163,0.15), transparent 55%);
+    }
+
+    /* Basics */
+    .gf-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gf-muted);
+      margin-bottom: 4px;
+    }
+    .gf-label-inline { display: flex; align-items: baseline; gap: 6px; }
+    .gf-label-note { font-size: 11px; color: rgba(157,162,199,0.9); }
+    .gf-textarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--gf-border);
+      background: rgba(3,5,15,0.9);
+      color: var(--gf-text);
+      padding: 8px 10px;
+      resize: vertical;
+      min-height: 86px;
+      font-size: 13px;
+      outline: none;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.6);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", monospace;
+    }
+    .gf-textarea:focus {
+      border-color: var(--gf-accent);
+      box-shadow:
+        0 0 0 1px rgba(123,92,255,0.7),
+        0 0 18px rgba(123,92,255,0.4);
+    }
+
+    .gf-row { display: flex; gap: 8px; margin-top: 10px; }
+    .gf-row-space { justify-content: space-between; align-items: flex-start; }
+    .gf-row-center { align-items: center; }
+    .gf-column { display: flex; flex-direction: column; }
+    .gf-column-tight { align-items: flex-end; }
+
+    /* Buttons */
+    .gf-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(12,14,26,0.9);
+      color: var(--gf-text);
+      padding: 6px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      cursor: pointer;
+      transition:
+        background var(--gf-transition-fast),
+        border-color var(--gf-transition-fast),
+        transform var(--gf-transition-fast),
+        box-shadow var(--gf-transition-fast),
+        color var(--gf-transition-fast);
+      white-space: nowrap;
+    }
+    .gf-btn:hover {
+      background: rgba(123,92,255,0.25);
+      border-color: rgba(123,92,255,0.6);
+      box-shadow: 0 0 12px rgba(123,92,255,0.5);
+      transform: translateY(-1px);
+    }
+    .gf-btn-primary {
+      background: linear-gradient(135deg, var(--gf-accent), var(--gf-accent-strong));
+      border-color: transparent;
+    }
+    .gf-btn-primary:hover { box-shadow: 0 0 18px rgba(255,79,163,0.75); }
+    .gf-btn-secondary { background: rgba(15,17,31,0.95); border-color: rgba(255,255,255,0.16); }
+    .gf-btn-ghost { background: transparent; border-color: rgba(255,255,255,0.14); }
+    .gf-btn-full { width: 100%; justify-content: center; }
+
+    /* Style buttons */
+    .gf-style-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .gf-style-btn { flex: 0 0 auto; }
+    .gf-style-active {
+      background: var(--gf-accent-soft);
+      border-color: rgba(123,92,255,0.9);
+      box-shadow: 0 0 10px rgba(123,92,255,0.6);
+    }
+
+    /* Symbol sets */
+    .gf-symbols-block { margin-top: 12px; }
+    .gf-symbol-set-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+    .gf-symbol-set-btn { font-size: 10px; }
+    .gf-symbol-set-active {
+      background: rgba(255,79,163,0.2);
+      border-color: rgba(255,79,163,0.8);
+    }
+    .gf-symbols {
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--gf-symbol-bg);
+      border: 1px dashed rgba(255,255,255,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 40px;
+    }
+    .gf-symbol-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(11,13,24,0.9);
+      color: var(--gf-text);
+      padding: 3px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      transition:
+        background var(--gf-transition-fast),
+        transform var(--gf-transition-fast),
+        box-shadow var(--gf-transition-fast),
+        border-color var(--gf-transition-fast);
+    }
+    .gf-symbol-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(123,92,255,0.32);
+      border-color: rgba(123,92,255,0.85);
+      box-shadow: 0 0 12px rgba(123,92,255,0.7);
+    }
+
+    /* Tabs */
+    .gf-tabs { display: flex; gap: 4px; margin-bottom: 10px; }
+    .gf-tab {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--gf-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      padding: 6px 0;
+      cursor: pointer;
+      transition: background var(--gf-transition-fast), color var(--gf-transition-fast), border-color var(--gf-transition-fast);
+    }
+    .gf-tab-active {
+      background: rgba(4,6,18,0.9);
+      border-color: rgba(255,255,255,0.18);
+      color: var(--gf-text);
+    }
+    .gf-tab-panels { margin-top: 4px; }
+    .gf-tab-panel { display: none; }
+    .gf-tab-panel-active { display: block; }
+
+    /* Checkbox */
+    .gf-checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--gf-muted);
+      cursor: pointer;
+    }
+    .gf-checkbox input[type="checkbox"] { accent-color: var(--gf-accent); }
+
+    /* Preview */
+    .gf-preview {
+      min-height: 60px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--gf-border);
+      background: rgba(6,8,20,0.92);
+      font-size: 14px;
+    }
+
+    /* Divider */
+    .gf-divider {
+      margin: 14px 0 4px;
+      border-top: 1px dashed rgba(255,255,255,0.14);
+    }
+
+    /* Toast */
+    .gf-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      background: rgba(6,8,18,0.96);
+      color: var(--gf-text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 140ms ease-out, transform 140ms ease-out;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+      z-index: 9999;
+    }
+    .gf-toast-visible { opacity: 1; transform: translateY(0); }
+
+    /* Footer */
+    .gf-footer {
+      padding: 6px 16px 12px;
+      font-size: 11px;
+      color: var(--gf-muted);
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .gf-footer-sep { opacity: 0.7; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .gf-panel { grid-template-columns: minmax(0, 1fr); }
+      .gf-panel-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+    }
+    @media (max-width: 640px) {
+      .gf-panel {
+        border-radius: 0;
+        max-width: none;
+      }
+      .gf-main { padding: 0; }
+    }
+
+    /* HTML effects button row */
+    .gf-html-button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      max-width: 100%;
+    }
+#gf-matrix-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  /* old dark background:
+  background: radial-gradient(circle at top left, #020308 0, #000000 60%);
+  */
+  background: radial-gradient(circle at top left, #f5f7ff 0, #d5d9f0 40%, #f0f2ff 100%);
+}
+  </style>
+</head>
+<body>
+<canvas id="gf-matrix-bg"></canvas>
+<header class="gf-header">
+  <div class="gf-logo">
+    <div class="gf-logo-mark">
+      <span class="gf-logo-g">G</span>
+    </div>
+    <div class="gf-logo-text">
+      <span class="gf-name">GlyphForge</span>
+      <span class="gf-tagline">Forge cursed, ASCII, upside‑down & glitched text</span>
+    </div>
+  </div>
+</header>
+
+<main class="gf-main">
+  <section class="gf-panel">
+    <!-- LEFT: input + styles + symbols -->
+    <div class="gf-panel-left">
+      <label class="gf-label" for="gf-source">Source text</label>
+      <textarea id="gf-source" class="gf-textarea" rows="5"
+        placeholder="Type or paste the text you want to forge…"></textarea>
+
+      <div class="gf-row gf-row-space">
+        <div>
+          <div class="gf-label">Unicode & ASCII styles</div>
+          <div class="gf-style-buttons" id="gf-style-buttons">
+            <button data-style="bold" class="gf-btn gf-style-btn gf-style-active">Bold</button>
+            <button data-style="cursive" class="gf-btn gf-style-btn">Cursive</button>
+            <button data-style="smallcaps" class="gf-btn gf-style-btn">Small caps</button>
+            <button data-style="monospace" class="gf-btn gf-style-btn">Mono</button>
+            <button data-style="bubble" class="gf-btn gf-style-btn">Bubble</button>
+            <button data-style="blackletter" class="gf-btn gf-style-btn">Blackletter</button>
+            <button data-style="double" class="gf-btn gf-style-btn">Double</button>
+            <button data-style="squares" class="gf-btn gf-style-btn">Squares</button>
+            <button data-style="superscript" class="gf-btn gf-style-btn">Super</button>
+            <button data-style="subscript" class="gf-btn gf-style-btn">Sub</button>
+            <button data-style="cursed" class="gf-btn gf-style-btn">Cursed</button>
+            <button data-style="glitch" class="gf-btn gf-style-btn">Glitch</button>
+            <button data-style="voidrunic" class="gf-btn gf-style-btn">Void runic</button>
+            <button data-style="upsidedown" class="gf-btn gf-style-btn">Upside down</button>
+            <button data-style="upsidedownLoose" class="gf-btn gf-style-btn">Upside loose</button>
+            <button data-style="redacted" class="gf-btn gf-style-btn">Redacted</button>
+            <button data-style="redactedSoft" class="gf-btn gf-style-btn">Redacted soft</button>
+            <button data-style="asciiBlock" class="gf-btn gf-style-btn">ASCII block</button>
+            <button data-style="asciiOutline" class="gf-btn gf-style-btn">ASCII outline</button>
+            <button data-style="asciiMini" class="gf-btn gf-style-btn">ASCII mini</button>
+          </div>
+        </div>
+        <div class="gf-column gf-column-tight">
+          <label class="gf-checkbox">
+            <input type="checkbox" id="gf-auto-copy" checked>
+            <span>Auto-copy styled text</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="gf-row">
+        <button id="gf-apply-style" class="gf-btn gf-btn-primary">Apply style (Ctrl+Enter)</button>
+        <button id="gf-copy-plain" class="gf-btn gf-btn-ghost">Copy plain</button>
+      </div>
+
+      <div class="gf-divider"></div>
+
+      <div class="gf-symbols-block">
+        <div class="gf-row gf-row-space">
+          <div>
+            <div class="gf-label">Symbols & Wingdings</div>
+            <div class="gf-symbol-set-buttons" id="gf-symbol-set-buttons">
+              <button data-set="basic" class="gf-btn gf-symbol-set-btn gf-symbol-set-active">Basic</button>
+              <button data-set="arrows" class="gf-btn gf-symbol-set-btn">Arrows</button>
+              <button data-set="decorative" class="gf-btn gf-symbol-set-btn">Decor</button>
+              <button data-set="math" class="gf-btn gf-symbol-set-btn">Math</button>
+              <button data-set="boxes" class="gf-btn gf-symbol-set-btn">Boxes</button>
+              <button data-set="lines" class="gf-btn gf-symbol-set-btn">Lines</button>
+              <button data-set="emoticons" class="gf-btn gf-symbol-set-btn">Emotes</button>
+              <button data-set="wingdings" class="gf-btn gf-symbol-set-btn">Wing-ish</button>
+              <button data-set="unique" class="gf-btn gf-symbol-set-btn">Unique</button>
+            </div>
+          </div>
+          <button id="gf-clear" class="gf-btn gf-btn-ghost">Clear</button>
+        </div>
+
+        <div id="gf-symbols" class="gf-symbols"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: outputs + HTML effects -->
+    <div class="gf-panel-right">
+      <div class="gf-tabs">
+        <button data-tab="styled" class="gf-tab gf-tab-active">Styled text</button>
+        <button data-tab="html" class="gf-tab">HTML effects</button>
+      </div>
+
+      <div class="gf-tab-panels">
+        <!-- STYLED TAB -->
+        <div data-panel="styled" class="gf-tab-panel gf-tab-panel-active">
+          <label class="gf-label" for="gf-output">Styled output</label>
+          <textarea id="gf-output" class="gf-textarea" rows="7" readonly
+            placeholder="Your styled text (including ASCII banners) will appear here…"></textarea>
+          <button id="gf-copy-styled" class="gf-btn gf-btn-primary gf-btn-full">Copy styled</button>
+        </div>
+
+        <!-- HTML TAB -->
+        <div data-panel="html" class="gf-tab-panel">
+          <div class="gf-row gf-row-space gf-row-center">
+            <div>
+              <div class="gf-label">Rich text HTML effects</div>
+              <div class="gf-label-note">
+                These generate HTML snippets you can paste into descriptions, email templates, or any editor that accepts HTML.
+              </div>
+            </div>
+            <div class="gf-html-button-row">
+              <button id="gf-html-rainbow" class="gf-btn gf-btn-primary">
+                Char rainbow
+              </button>
+              <button id="gf-html-wave" class="gf-btn gf-btn-primary">
+                Wavy
+              </button>
+              <button id="gf-html-rainbow-word" class="gf-btn gf-btn-secondary">
+                Word rainbow
+              </button>
+              <button id="gf-html-outline" class="gf-btn gf-btn-secondary">
+                Outline
+              </button>
+              <button id="gf-html-shadow-rainbow" class="gf-btn gf-btn-secondary">
+                Shadow rainbow
+              </button>
+              <button id="gf-html-typewriter" class="gf-btn gf-btn-secondary">
+                Typewriter
+              </button>
+            </div>
+          </div>
+
+          <label class="gf-label" for="gf-html-output">HTML output</label>
+          <textarea id="gf-html-output" class="gf-textarea" rows="7" readonly
+            placeholder="Click an effect above to generate HTML you can copy into a rich editor."></textarea>
+
+          <div class="gf-label gf-label-inline" style="margin-top:8px;">
+            Preview
+            <span class="gf-label-note">Rendered from the HTML above</span>
+          </div>
+          <div id="gf-html-preview" class="gf-preview"></div>
+
+          <button id="gf-copy-html" class="gf-btn gf-btn-secondary gf-btn-full" style="margin-top:6px;">
+            Copy HTML
+          </button>
+        </div>
+      </div>
+
+      <div id="gf-toast" class="gf-toast" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="gf-footer">
+  <span>GlyphForge – Web Edition</span>
+  <span class="gf-footer-sep">•</span>
+  <span>Keyboard: Ctrl+Enter style, Ctrl+Shift+R/W HTML, Ctrl+B/C/I/M/U/G/V for core styles</span>
+</footer>
+
+<script>
+  // ---------- Unicode & special text styles ----------
+  const textStyles = {
+    bold: (text) => {
+      const map = {
+        'a':'𝐚','b':'𝐛','c':'𝐜','d':'𝐝','e':'𝐞','f':'𝐟','g':'𝐠','h':'𝐡',
+        'i':'𝐢','j':'𝐣','k':'𝐤','l':'𝐥','m':'𝐦','n':'𝐧','o':'𝐨','p':'𝐩',
+        'q':'𝐪','r':'𝐫','s':'𝐬','t':'𝐭','u':'𝐮','v':'𝐯','w':'𝐰','x':'𝐱',
+        'y':'𝐲','z':'𝐳',
+        'A':'𝐀','B':'𝐁','C':'𝐂','D':'𝐃','E':'𝐄','F':'𝐅','G':'𝐆','H':'𝐇',
+        'I':'𝐈','J':'𝐉','K':'𝐊','L':'𝐋','M':'𝐌','N':'𝐍','O':'𝐎','P':'𝐏',
+        'Q':'𝐐','R':'𝐑','S':'𝐒','T':'𝐓','U':'𝐔','V':'𝐕','W':'𝐖','X':'𝐗',
+        'Y':'𝐘','Z':'𝐙',
+        '0':'𝟎','1':'𝟏','2':'𝟐','3':'𝟑','4':'𝟒','5':'𝟓','6':'𝟔','7':'𝟕','8':'𝟖','9':'𝟗'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    cursive: (text) => {
+      const map = {
+        'a':'𝓪','b':'𝓫','c':'𝓬','d':'𝓭','e':'𝓮','f':'𝓯','g':'𝓰','h':'𝓱',
+        'i':'𝓲','j':'𝓳','k':'𝓴','l':'𝓵','m':'𝓶','n':'𝓷','o':'𝓸','p':'𝓹',
+        'q':'𝓺','r':'𝓻','s':'𝓼','t':'𝓽','u':'𝓾','v':'𝓿','w':'𝔀','x':'𝔁',
+        'y':'𝔂','z':'𝔃',
+        'A':'𝓐','B':'𝓑','C':'𝓒','D':'𝓓','E':'𝓔','F':'𝓕','G':'𝓖','H':'𝓗',
+        'I':'𝓘','J':'𝓙','K':'𝓚','L':'𝓛','M':'𝓜','N':'𝓝','O':'𝓞','P':'𝓟',
+        'Q':'𝓠','R':'𝓡','S':'𝓢','T':'𝓣','U':'𝓤','V':'𝓥','W':'𝓦','X':'𝓧',
+        'Y':'𝓨','Z':'𝓩'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    smallcaps: (text) => {
+      const map = {
+        'a':'ᴀ','b':'ʙ','c':'ᴄ','d':'ᴅ','e':'ᴇ','f':'ғ','g':'ɢ','h':'ʜ','i':'ɪ','j':'ᴊ',
+        'k':'ᴋ','l':'ʟ','m':'ᴍ','n':'ɴ','o':'ᴏ','p':'ᴘ','q':'ǫ','r':'ʀ','s':'s','t':'ᴛ',
+        'u':'ᴜ','v':'ᴠ','w':'ᴡ','x':'x','y':'ʏ','z':'ᴢ'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    monospace: (text) => {
+      const map = {
+        'a':'𝚊','b':'𝚋','c':'𝚌','d':'𝚍','e':'𝚎','f':'𝚏','g':'𝚐','h':'𝚑','i':'𝚒','j':'𝚓',
+        'k':'𝚔','l':'𝚕','m':'𝚖','n':'𝚗','o':'𝚘','p':'𝚙','q':'𝚚','r':'𝚛','s':'𝚜','t':'𝚝',
+        'u':'𝚞','v':'𝚟','w':'𝚠','x':'𝚡','y':'𝚢','z':'𝚣',
+        'A':'𝙰','B':'𝙱','C':'𝙲','D':'𝙳','E':'𝙴','F':'𝙵','G':'𝙶','H':'𝙷','I':'𝙸','J':'𝙹',
+        'K':'𝙺','L':'𝙻','M':'𝙼','N':'𝙽','O':'𝙾','P':'𝙿','Q':'𝚀','R':'𝚁','S':'𝚂','T':'𝚃',
+        'U':'𝚄','V':'𝚅','W':'𝚆','X':'𝚇','Y':'𝚈','Z':'𝚉',
+        '0':'𝟶','1':'𝟷','2':'𝟸','3':'𝟹','4':'𝟺','5':'𝟻','6':'𝟼','7':'𝟽','8':'𝟾','9':'𝟿'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    bubble: (text) => {
+      const map = {
+        'a':'ⓐ','b':'ⓑ','c':'ⓒ','d':'ⓓ','e':'ⓔ','f':'ⓕ','g':'ⓖ','h':'ⓗ','i':'ⓘ','j':'ⓙ',
+        'k':'ⓚ','l':'ⓛ','m':'ⓜ','n':'ⓝ','o':'ⓞ','p':'ⓟ','q':'ⓠ','r':'ⓡ','s':'ⓢ','t':'ⓣ',
+        'u':'ⓤ','v':'ⓥ','w':'ⓦ','x':'ⓧ','y':'ⓨ','z':'ⓩ',
+        'A':'Ⓐ','B':'Ⓑ','C':'Ⓒ','D':'Ⓓ','E':'Ⓔ','F':'Ⓕ','G':'Ⓖ','H':'Ⓗ','I':'Ⓘ','J':'Ⓙ',
+        'K':'Ⓚ','L':'Ⓛ','M':'Ⓜ','N':'Ⓝ','O':'Ⓞ','P':'Ⓟ','Q':'Ⓠ','R':'Ⓡ','S':'Ⓢ','T':'Ⓣ',
+        'U':'Ⓤ','V':'Ⓥ','W':'Ⓦ','X':'Ⓧ','Y':'Ⓨ','Z':'Ⓩ',
+        '0':'⓪','1':'①','2':'②','3':'③','4':'④','5':'⑤','6':'⑥','7':'⑦','8':'⑧','9':'⑨'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    blackletter: (text) => {
+      const map = {
+        'a':'𝔞','b':'𝔟','c':'𝔠','d':'𝔡','e':'𝔢','f':'𝔣','g':'𝔤','h':'𝔥',
+        'i':'𝔦','j':'𝔧','k':'𝔨','l':'𝔩','m':'𝔪','n':'𝔫','o':'𝔬','p':'𝔭',
+        'q':'𝔮','r':'𝔯','s':'𝔰','t':'𝔱','u':'𝔲','v':'𝔳','w':'𝔴','x':'𝔵',
+        'y':'𝔶','z':'𝔷',
+        'A':'𝔄','B':'𝔅','C':'ℭ','D':'𝔇','E':'𝔈','F':'𝔉','G':'𝔊','H':'ℌ',
+        'I':'ℑ','J':'𝔍','K':'𝔎','L':'𝔏','M':'𝔐','N':'𝔑','O':'𝔒','P':'𝔓',
+        'Q':'𝔔','R':'ℜ','S':'𝔖','T':'𝔗','U':'𝔘','V':'𝔙','W':'𝔚','X':'𝔛',
+        'Y':'𝔜','Z':'ℨ'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    double: (text) => {
+      const map = {
+        'a':'𝕒','b':'𝕓','c':'𝕔','d':'𝕕','e':'𝕖','f':'𝕗','g':'𝕘','h':'𝕙',
+        'i':'𝕚','j':'𝕛','k':'𝕜','l':'𝕝','m':'𝕞','n':'𝕟','o':'𝕠','p':'𝕡',
+        'q':'𝕢','r':'𝕣','s':'𝕤','t':'𝕥','u':'𝕦','v':'𝕧','w':'𝕨','x':'𝕩',
+        'y':'𝕪','z':'𝕫',
+        'A':'𝔸','B':'𝔹','C':'ℂ','D':'𝔻','E':'𝔼','F':'𝔽','G':'𝔾','H':'ℍ',
+        'I':'𝕀','J':'𝕁','K':'𝕂','L':'𝕃','M':'𝕄','N':'ℕ','O':'𝕆','P':'ℙ',
+        'Q':'ℚ','R':'ℝ','S':'𝕊','T':'𝕋','U':'𝕌','V':'𝕍','W':'𝕎','X':'𝕏',
+        'Y':'𝕐','Z':'ℤ',
+        '0':'𝟘','1':'𝟙','2':'𝟚','3':'𝟛','4':'𝟜','5':'𝟝','6':'𝟞','7':'𝟟','8':'𝟠','9':'𝟡'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    squares: (text) => {
+      const map = {
+        'a':'🅰','b':'🅱','c':'🅲','d':'🅳','e':'🅴','f':'🅵','g':'🅶','h':'🅷',
+        'i':'🅸','j':'🅹','k':'🅺','l':'🅻','m':'🅼','n':'🅽','o':'🅾','p':'🅿',
+        'q':'🆀','r':'🆁','s':'🆂','t':'🆃','u':'🆄','v':'🆅','w':'🆆','x':'🆇',
+        'y':'🆈','z':'🆉',
+        '0':'⓿','1':'❶','2':'❷','3':'❸','4':'❹','5':'❺','6':'❻','7':'❼','8':'❽','9':'❾'
+      };
+      return text.split('').map(c => {
+        const lower = c.toLowerCase();
+        return map[lower] || map[c] || c;
+      }).join('');
+    },
+    superscript: (text) => {
+      const map = {
+        'a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','f':'ᶠ','g':'ᵍ','h':'ʰ','i':'ⁱ','j':'ʲ',
+        'k':'ᵏ','l':'ˡ','m':'ᵐ','n':'ⁿ','o':'ᵒ','p':'ᵖ','r':'ʳ','s':'ˢ','t':'ᵗ',
+        'u':'ᵘ','v':'ᵛ','w':'ʷ','x':'ˣ','y':'ʸ','z':'ᶻ',
+        '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'
+      };
+      return text.split('').map(c => map[c.toLowerCase()] || map[c] || c).join('');
+    },
+    subscript: (text) => {
+      const map = {
+        'a':'ₐ','e':'ₑ','h':'ₕ','i':'ᵢ','j':'ⱼ','k':'ₖ','l':'ₗ','m':'ₘ','n':'ₙ','o':'ₒ',
+        'p':'ₚ','r':'ᵣ','s':'ₛ','t':'ₜ','u':'ᵤ','v':'ᵥ','x':'ₓ',
+        '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'
+      };
+      return text.split('').map(c => map[c.toLowerCase()] || map[c] || c).join('');
+    },
+    cursed: (text) => {
+      const up = ['\u030d','\u030e','\u0304','\u0305','\u033f','\u0311','\u0306','\u0310','\u0352','\u0357','\u0351','\u0307','\u0308','\u030a','\u0342','\u0343','\u0344','\u034a','\u034b','\u034c','\u0303','\u0302','\u030c','\u0350','\u0300','\u0301','\u030b','\u030f','\u0312','\u0313','\u0314','\u033d','\u0309','\u0363','\u0364','\u0365','\u0366','\u0367','\u0368','\u0369','\u036a','\u036b','\u036c','\u036d','\u036e','\u036f','\u033e','\u035b','\u0346','\u031a'];
+      const mid = ['\u0315','\u031b','\u0340','\u0341','\u0358','\u0321','\u0322','\u0327','\u0328','\u0334','\u0335','\u0336','\u034f','\u035c','\u035d','\u035e','\u035f','\u0360','\u0362','\u0338','\u0337','\u0361','\u0489'];
+      const down = ['\u0316','\u0317','\u0318','\u0319','\u031c','\u031d','\u031e','\u031f','\u0320','\u0324','\u0325','\u0326','\u0329','\u032a','\u032b','\u032c','\u032d','\u032e','\u032f','\u0330','\u0331','\u0332','\u0333','\u0339','\u033a','\u033b','\u033c','\u0345','\u0347','\u0348','\u0349','\u034d','\u034e','\u0353','\u0354','\u0355','\u0356','\u0359','\u035a','\u0323'];
+      function rand(arr, n) {
+        let out = '';
+        for (let i = 0; i < n; i++) {
+          out += arr[Math.floor(Math.random() * arr.length)];
+        }
+        return out;
+      }
+      return text.split('').map(ch => {
+        if (ch === ' ') return ch;
+        return ch + rand(up, 2) + rand(mid, 1) + rand(down, 2);
+      }).join('');
+    },
+    glitch: (text) => {
+      const distort = ['\u0335','\u0336','\u0337','\u0338','\u034f'];
+      const alt = {
+        'A':'ᴀ','B':'ʙ','C':'ᶜ','D':'ᴅ','E':'ᴇ','F':'ғ','G':'ɢ','H':'ʜ',
+        'I':'ɪ','J':'ᴊ','K':'ᴋ','L':'ʟ','M':'ᴍ','N':'ɴ','O':'ᴏ','P':'ᴘ',
+        'Q':'ǫ','R':'ʀ','S':'s','T':'ᴛ','U':'ᴜ','V':'ᴠ','W':'ᴡ','X':'x',
+        'Y':'ʏ','Z':'ᴢ'
+      };
+      function randOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      return text.split('').map(ch => {
+        if (ch === ' ') return ch;
+        const base = alt[ch] || alt[ch.toUpperCase()] || ch;
+        const marks = randOne(distort) + (Math.random() < 0.5 ? randOne(distort) : '');
+        return base + marks;
+      }).join('');
+    },
+    voidrunic: (text) => {
+      const map = {
+        'a':'ᚨ','b':'ᛒ','c':'ᛍ','d':'ᛞ','e':'ᛖ','f':'ᚠ','g':'ᚷ','h':'ᚺ',
+        'i':'ᛁ','j':'ᛃ','k':'ᚲ','l':'ᛚ','m':'ᛗ','n':'ᚾ','o':'ᛟ','p':'ᛈ',
+        'q':'Ⴓ','r':'ᚱ','s':'ᛋ','t':'ᛏ','u':'ᚢ','v':'ᚡ','w':'ᚹ','x':'ᛪ',
+        'y':'ᛦ','z':'ᛉ'
+      };
+      return text.split('').map(c => map[c.toLowerCase()] || c).join('');
+    },
+    upsidedown: (text) => {
+      const map = {
+        'a':'ɐ','b':'q','c':'ɔ','d':'p','e':'ǝ','f':'ɟ','g':'ƃ','h':'ɥ','i':'ᴉ','j':'ɾ',
+        'k':'ʞ','l':'ʃ','m':'ɯ','n':'u','o':'o','p':'d','q':'b','r':'ɹ','s':'s','t':'ʇ',
+        'u':'n','v':'ʌ','w':'ʍ','x':'x','y':'ʎ','z':'z',
+        'A':'∀','B':'𐐒','C':'Ɔ','D':'◖','E':'Ǝ','F':'Ⅎ','G':'פ','H':'H','I':'I','J':'ſ',
+        'K':'ʞ','L':'˥','M':'W','N':'N','O':'O','P':'Ԁ','Q':'Ό','R':'ᴚ','S':'S','T':'┴',
+        'U':'∩','V':'Λ','W':'M','X':'X','Y':'⅄','Z':'Z',
+        '0':'0','1':'Ɩ','2':'ᄅ','3':'Ɛ','4':'ㄣ','5':'ϛ','6':'9','7':'ㄥ','8':'8','9':'6',
+        '.':'˙',',':'\'','\'':',','"':',,','`':',','!':'¡','?':'¿',
+        '(':')',')':'(','[':']',']':'[','{':'}','}':'{',
+        '<':'>','>':'<','&':'⅋','_':'‾'
+      };
+      const chars = text.split('').map(ch => map[ch] || map[ch.toLowerCase()] || ch);
+      return chars.reverse().join('');
+    },
+    upsidedownLoose: (text) => {
+      const map = {
+        'a':'ɐ','b':'q','c':'ɔ','d':'p','e':'ǝ','f':'ɟ','g':'ƃ','h':'ɥ','i':'ᴉ','j':'ɾ',
+        'k':'ʞ','l':'ʃ','m':'ɯ','n':'u','o':'o','p':'d','q':'b','r':'ɹ','s':'s','t':'ʇ',
+        'u':'n','v':'ʌ','w':'ʍ','x':'x','y':'ʎ','z':'z',
+        'A':'∀','B':'𐐒','C':'Ɔ','D':'◖','E':'Ǝ','F':'Ⅎ','G':'פ','H':'H','I':'I','J':'ſ',
+        'K':'ʞ','L':'˥','M':'W','N':'N','O':'O','P':'Ԁ','Q':'Ό','R':'ᴚ','S':'S','T':'┴',
+        'U':'∩','V':'Λ','W':'M','X':'X','Y':'⅄','Z':'Z'
+      };
+      return text.split('').map(ch => map[ch] || map[ch.toLowerCase()] || ch).join('');
+    },
+    redacted: (text) => {
+      const block = '█';
+      return text.split('').map(ch => {
+        if (/\s/.test(ch)) return ch;
+        if (/[.,!?;:()"'`-]/.test(ch)) return ch;
+        return block;
+      }).join('');
+    },
+    redactedSoft: (text) => {
+      const block = '█';
+      return text.split(/(\s+)/).map(token => {
+        if (!token.trim()) return token;
+        if (token.length <= 2) return block.repeat(token.length);
+        const chars = token.split('');
+        for (let i = 1; i < chars.length - 1; i++) {
+          if (/[A-Za-z0-9]/.test(chars[i])) chars[i] = block;
+        }
+        return chars.join('');
+      }).join('');
+    },
+
+    // ---------- ASCII styles ----------
+    asciiBlock: (text) => {
+      const font = {
+        'A': ['  ██  ',' ████ ','██  ██','██████','██  ██'],
+        'B': ['████ ','██  ██','████ ','██  ██','████ '],
+        'C': [' ████','██   ','██   ','██   ',' ████'],
+        'D': ['████ ','██  ██','██  ██','██  ██','████ '],
+        'E': ['█████','██   ','████ ','██   ','█████'],
+        'F': ['█████','██   ','████ ','██   ','██   '],
+        'G': [' ████','██   ','██ ███','██  ██',' ████'],
+        'H': ['██  ██','██  ██','██████','██  ██','██  ██'],
+        'I': ['██','██','██','██','██'],
+        'J': ['   ██','   ██','   ██','██ ██',' ███ '],
+        'K': ['██  ██','██ ██ ','████  ','██ ██ ','██  ██'],
+        'L': ['██   ','██   ','██   ','██   ','█████'],
+        'M': ['██   ██','███ ███','██ █ ██','██   ██','██   ██'],
+        'N': ['██   ██','███  ██','██ █ ██','██  ███','██   ██'],
+        'O': [' ████ ','██  ██','██  ██','██  ██',' ████ '],
+        'P': ['████ ','██  ██','████ ','██   ','██   '],
+        'Q': [' ████ ','██  ██','██  ██','██ ███',' █████'],
+        'R': ['████ ','██  ██','████ ','██ ██ ','██  ██'],
+        'S': [' ████','██   ',' ███ ','   ██','████ '],
+        'T': ['██████','  ██  ','  ██  ','  ██  ','  ██  '],
+        'U': ['██  ██','██  ██','██  ██','██  ██',' ████ '],
+        'V': ['██  ██','██  ██','██  ██',' ████','  ██ '],
+        'W': ['██   ██','██   ██','██ █ ██','███ ███','██   ██'],
+        'X': ['██  ██',' ██ ██','  ███ ',' ██ ██','██  ██'],
+        'Y': ['██  ██',' ██ ██','  ███ ','  ██  ','  ██  '],
+        'Z': ['██████','   ██ ','  ██  ',' ██   ','██████'],
+        ' ': ['  ','  ','  ','  ','  ']
+      };
+      const lines = ['', '', '', '', ''];
+      const upper = text.toUpperCase();
+      for (const ch of upper) {
+        const glyph = font[ch] || font[' '];
+        for (let i = 0; i < 5; i++) {
+          lines[i] += glyph[i] + '  ';
+        }
+      }
+      return lines.join('\n');
+    },
+    asciiOutline: (text) => {
+      const font = {
+        'A': ['  █  ',' █ █ ','█   █','█████','█   █'],
+        'B': ['████ ','█   █','████ ','█   █','████ '],
+        'C': [' ███ ','█   █','█    ','█   █',' ███ '],
+        'D': ['████ ','█   █','█   █','█   █','████ '],
+        'E': ['█████','█    ','███  ','█    ','█████'],
+        'F': ['█████','█    ','███  ','█    ','█    '],
+        'G': [' ███ ','█    ','█ ███','█   █',' ███ '],
+        'H': ['█   █','█   █','█████','█   █','█   █'],
+        'I': ['███',' █ ',' █ ',' █ ','███'],
+        'J': ['  █','  █','  █','█ █',' █ '],
+        'K': ['█  █','█ █ ','██  ','█ █ ','█  █'],
+        'L': ['█    ','█    ','█    ','█    ','█████'],
+        'M': ['█   █','██ ██','█ █ █','█   █','█   █'],
+        'N': ['█   █','██  █','█ █ █','█  ██','█   █'],
+        'O': [' ███ ','█   █','█   █','█   █',' ███ '],
+        'P': ['████ ','█   █','████ ','█    ','█    '],
+        'Q': [' ███ ','█   █','█   █','█  ██',' ████'],
+        'R': ['████ ','█   █','████ ','█ █  ','█  █ '],
+        'S': [' ███','█   ',' ███','    █','███ '],
+        'T': ['█████','  █  ','  █  ','  █  ','  █  '],
+        'U': ['█   █','█   █','█   █','█   █',' ███ '],
+        'V': ['█   █','█   █','█   █',' █ █ ','  █  '],
+        'W': ['█   █','█   █','█ █ █','██ ██','█   █'],
+        'X': ['█   █',' █ █ ','  █  ',' █ █ ','█   █'],
+        'Y': ['█   █',' █ █ ','  █  ','  █  ','  █  '],
+        'Z': ['█████','   █ ','  █  ',' █   ','█████'],
+        ' ': ['  ','  ','  ','  ','  ']
+      };
+      const lines = ['', '', '', '', ''];
+      const upper = text.toUpperCase();
+      for (const ch of upper) {
+        const glyph = font[ch] || font[' '];
+        for (let i = 0; i < 5; i++) {
+          lines[i] += glyph[i] + '  ';
+        }
+      }
+      return lines.join('\n');
+    },
+    asciiMini: (text) => {
+      const font = {
+        'A': [' /\\ ','/  \\','/ /\\','/ __','/_/ '],
+        'B': ['|‾‾\\','|__/','|‾‾\\','|__/','    '],
+        'C': [' /‾‾','/   ','|   ','\\__ ','    '],
+        'D': ['|‾\\ ','|  \\','|  /','|_/ ','    '],
+        'E': ['|‾‾','|__','|‾ ','|__','   '],
+        'F': ['|‾‾','|__','|‾ ','|  ','   '],
+        'G': [' /‾‾','/   ','| __','\\__/','    '],
+        'H': ['|  |','|__|','|  |','|  |','    '],
+        'I': ['|','|','|','|',' '],
+        'J': ['  |','  |','  |','\\_|','   '],
+        'K': ['| /','|/ ','|\\ ','| \\','   '],
+        'L': ['|   ','|   ','|   ','|__ ','    '],
+        'M': ['|\\/|','|  |','|  |','|  |','    '],
+        'N': ['|\\ |','| \\|','|  |','|  |','    '],
+        'O': [' /\\ ','/  \\','|  |','\\__/','    '],
+        'P': ['|‾\\ ','|_/ ','|   ','|   ','    '],
+        'Q': [' /\\ ','/  \\','|  |','\\_\\|','    '],
+        'R': ['|‾\\ ','|_/ ','|\\  ','| \\ ','    '],
+        'S': [' /‾','/  ','\\  ',' \\_','   '],
+        'T': ['‾|‾',' | ',' | ',' | ','   '],
+        'U': ['|  |','|  |','|  |','\\__/','    '],
+        'V': ['|  |','|  |',' \\ /','  V ','    '],
+        'W': ['|  |','|  |','|  |','\\/\\/','    '],
+        'X': ['\\ /',' V ',' ^ ','/ \\','   '],
+        'Y': ['\\ /',' V ',' | ',' | ','   '],
+        'Z': ['‾‾/',' / ','/  ','/__','   '],
+        ' ': ['  ','  ','  ','  ','  ']
+      };
+      const lines = ['', '', '', '', ''];
+      const upper = text.toUpperCase();
+      for (const ch of upper) {
+        const glyph = font[ch] || font[' '];
+        for (let i = 0; i < 5; i++) {
+          lines[i] += glyph[i] + ' ';
+        }
+      }
+      return lines.join('\n');
+    }
+  };
+
+  // ---------- Symbol sets ----------
+  const symbolSets = {
+    basic: ['★','☆','✦','✧','◆','◇','✪','✫'],
+    arrows: ['←','→','↑','↓','↔','↕','↖','↗','↘','↙'],
+    decorative: ['✪','✬','✭','✮','✯','✰','❂','❈','❉','❖','❁','❃'],
+    math: ['∑','√','∞','±','×','÷','≈','≠','≤','≥','π','µ','∂','∫'],
+    boxes: ['▢','▣','▤','▥','▦','▧','▨','▩','▰','▱'],
+    lines: ['─','━','│','┃','┌','┐','└','┘','├','┤','┬','┴','┼'],
+    emoticons: [
+      ':-)', ':-(', ';-)', ':-D', ':-P',
+      '(O.o)', '(o_O)', '¯\\_(ツ)_/¯',
+      '(>_<)', '(¬_¬)', '¯\\(°_o)/¯',
+      '(╯°□°）╯︵ ┻━┻', '┬─┬ ノ( ゜-゜ノ )',
+      '(ᵔᴥᵔ)', '(•‿•)', '(づ｡◕‿‿◕｡)づ'
+    ],
+    wingdings: [
+      '☀','☁','☂','☃','☎','✉','✈','✂','✍','✏',
+      '☠','☢','☣','☮','☯','☹','☺','☻','⚑','⚠',
+      '♠','♣','♥','♦','♟','♜','♞','♫','♪','✝'
+    ],
+    unique: [
+      '꧁','꧂','༺','༻','᯽','ೄ','࿇','𓂀','𓆣','𓆩','𓆪',
+      '𓃰','𓃵','𓃭','𓆸','𓁹','𓂻','𓃠','𓅓','𓃹'
+    ]
+  };
+
+  // ---------- HTML effects ----------
+  function makeCharRainbowHTML(text) {
+    const colors = ['#ff3366','#ff9933','#ffdd33','#33dd33','#33ccff','#9966ff'];
+    let html = '';
+    let idx = 0;
+    for (const ch of text) {
+      if (ch === ' ') {
+        html += ' ';
+        continue;
+      }
+      const color = colors[idx % colors.length];
+      html += `<span style="color:${color}">${ch}</span>`;
+      idx++;
+    }
+    return html;
+  }
+
+  function makeWordRainbowHTML(text) {
+    const colors = ['#ff3366','#ff9933','#ffdd33','#33dd33','#33ccff','#9966ff'];
+    const parts = text.split(/(\s+)/);
+    let idx = 0;
+    return parts.map(w => {
+      if (!w.trim()) return w;
+      const color = colors[idx % colors.length];
+      idx++;
+      return `<span style="color:${color}">${w}</span>`;
+    }).join('');
+  }
+
+  function makeWaveHTML(text) {
+    const amp = 6;
+    const step = 0.5;
+    let html = '';
+    let i = 0;
+    for (const ch of text) {
+      if (ch === ' ') {
+        html += ' ';
+        continue;
+      }
+      const dy = Math.round(Math.sin(i * step) * amp);
+      html += `<span style="display:inline-block;position:relative;top:${dy}px">${ch}</span>`;
+      i++;
+    }
+    return html;
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function makeOutlineHTML(text) {
+    const safe = escapeHTML(text);
+    return `<span style="color:transparent;-webkit-text-stroke:1px #ffffff;letter-spacing:0.08em;">${safe}</span>`;
+  }
+
+  function makeShadowRainbowHTML(text) {
+    const colors = ['#ff3366','#ff9933','#ffdd33','#33dd33','#33ccff','#9966ff'];
+    const safe = escapeHTML(text);
+    const radius = 4;
+    const shadows = colors.map((color, i) => {
+      const angle = (Math.PI * 2 * i) / colors.length;
+      const x = Math.round(Math.cos(angle) * radius);
+      const y = Math.round(Math.sin(angle) * radius);
+      return `${x}px ${y}px 0 ${color}`;
+    });
+    const shadowStr = shadows.join(',');
+    return `<span style="color:#ffffff;text-shadow:${shadowStr};">${safe}</span>`;
+  }
+
+  function makeTypewriterHTML(text) {
+    const safe = escapeHTML(text);
+    return `<span style="font-family:monospace;letter-spacing:0.2em;white-space:pre;">${safe}</span>`;
+  }
+
+  // ---------- Utilities ----------
+  function copyToClipboard(str) {
+    if (!str) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(() => {
+        showToast('Copied to clipboard');
+      }).catch(() => {
+        showToast('Unable to copy to clipboard');
+      });
+    } else {
+      showToast('Clipboard API not available');
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    const el = document.getElementById('gf-toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('gf-toast-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('gf-toast-visible');
+    }, 1800);
+  }
+
+  // ---------- DOM wiring ----------
+  const src = document.getElementById('gf-source');
+  const out = document.getElementById('gf-output');
+  const htmlOut = document.getElementById('gf-html-output');
+  const htmlPreview = document.getElementById('gf-html-preview');
+  const autoCopyCheckbox = document.getElementById('gf-auto-copy');
+  const symbolsContainer = document.getElementById('gf-symbols');
+
+  let currentStyle = 'bold';
+  let currentSymbols = 'basic';
+
+  function renderSymbols() {
+    symbolsContainer.innerHTML = '';
+    const set = symbolSets[currentSymbols] || [];
+    set.forEach(sym => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gf-symbol-btn';
+      btn.textContent = sym;
+      btn.addEventListener('click', () => {
+        const start = src.selectionStart ?? src.value.length;
+        const end = src.selectionEnd ?? src.value.length;
+        const val = src.value;
+        src.value = val.slice(0, start) + sym + val.slice(end);
+        const pos = start + sym.length;
+        src.selectionStart = src.selectionEnd = pos;
+        src.focus();
+      });
+      symbolsContainer.appendChild(btn);
+    });
+  }
+
+  // Style buttons
+  document.getElementById('gf-style-buttons').addEventListener('click', (e) => {
+    const btn = e.target.closest('.gf-style-btn');
+    if (!btn) return;
+    const style = btn.getAttribute('data-style');
+    if (!style || !textStyles[style]) return;
+    currentStyle = style;
+    document.querySelectorAll('.gf-style-btn').forEach(b => {
+      b.classList.toggle('gf-style-active', b === btn);
+    });
+  });
+
+  // Symbol set buttons
+  document.getElementById('gf-symbol-set-buttons').addEventListener('click', (e) => {
+    const btn = e.target.closest('.gf-symbol-set-btn');
+    if (!btn) return;
+    const set = btn.getAttribute('data-set');
+    if (!set || !symbolSets[set]) return;
+    currentSymbols = set;
+    document.querySelectorAll('.gf-symbol-set-btn').forEach(b => {
+      b.classList.toggle('gf-symbol-set-active', b === btn);
+    });
+    renderSymbols();
+  });
+
+  // Apply style
+  document.getElementById('gf-apply-style').addEventListener('click', () => {
+    const text = src.value || '';
+    const fn = textStyles[currentStyle];
+    if (!fn) return;
+    const styled = fn(text);
+    out.value = styled;
+    if (autoCopyCheckbox.checked) copyToClipboard(styled);
+  });
+
+  // Copy buttons
+  document.getElementById('gf-copy-plain').addEventListener('click', () => {
+    copyToClipboard(src.value || '');
+  });
+  document.getElementById('gf-copy-styled').addEventListener('click', () => {
+    copyToClipboard(out.value || '');
+  });
+  document.getElementById('gf-copy-html').addEventListener('click', () => {
+    copyToClipboard(htmlOut.value || '');
+  });
+
+  // HTML effects
+  document.getElementById('gf-html-rainbow').addEventListener('click', () => {
+    const html = makeCharRainbowHTML(src.value || '');
+    htmlOut.value = html;
+    htmlPreview.innerHTML = html;
+    copyToClipboard(html);
+  });
+  document.getElementById('gf-html-wave').addEventListener('click', () => {
+    const html = makeWaveHTML(src.value || '');
+    htmlOut.value = html;
+    htmlPreview.innerHTML = html;
+    copyToClipboard(html);
+  });
+  document.getElementById('gf-html-rainbow-word').addEventListener('click', () => {
+    const html = makeWordRainbowHTML(src.value || '');
+    htmlOut.value = html;
+    htmlPreview.innerHTML = html;
+    copyToClipboard(html);
+  });
+  document.getElementById('gf-html-outline').addEventListener('click', () => {
+    const html = makeOutlineHTML(src.value || '');
+    htmlOut.value = html;
+    htmlPreview.innerHTML = html;
+    copyToClipboard(html);
+  });
+  document.getElementById('gf-html-shadow-rainbow').addEventListener('click', () => {
+    const html = makeShadowRainbowHTML(src.value || '');
+    htmlOut.value = html;
+    htmlPreview.innerHTML = html;
+    copyToClipboard(html);
+  });
+  document.getElementById('gf-html-typewriter').addEventListener('click', () => {
+    const html = makeTypewriterHTML(src.value || '');
+    htmlOut.value = html;
+    htmlPreview.innerHTML = html;
+    copyToClipboard(html);
+  });
+
+  // Clear
+  document.getElementById('gf-clear').addEventListener('click', () => {
+    src.value = '';
+    out.value = '';
+    htmlOut.value = '';
+    htmlPreview.innerHTML = '';
+  });
+
+  // Tabs
+  document.querySelectorAll('.gf-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-tab');
+      document.querySelectorAll('.gf-tab').forEach(t => {
+        t.classList.toggle('gf-tab-active', t === tab);
+      });
+      document.querySelectorAll('.gf-tab-panel').forEach(panel => {
+        panel.classList.toggle(
+          'gf-tab-panel-active',
+          panel.getAttribute('data-panel') === target
+        );
+      });
+    });
+  });
+
+  // ---------- Keyboard shortcuts ----------
+  function isMod(e) { return e.ctrlKey || e.metaKey; }
+
+  document.addEventListener('keydown', (e) => {
+    const tag = e.target.tagName.toLowerCase();
+    const inTextInput =
+      tag === 'textarea' || (tag === 'input' && e.target.type === 'text');
+    const plainTyping = inTextInput && !e.altKey && !e.ctrlKey && !e.metaKey;
+    if (plainTyping) return;
+
+    // Ctrl/Cmd + Enter -> Apply style
+    if (isMod(e) && e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('gf-apply-style').click();
+      return;
+    }
+
+    // Alt + 1 / Alt + 2 -> switch tabs
+    if (e.altKey && !isMod(e)) {
+      if (e.key === '1') {
+        e.preventDefault();
+        document.querySelector('.gf-tab[data-tab="styled"]').click();
+        return;
+      }
+      if (e.key === '2') {
+        e.preventDefault();
+        document.querySelector('.gf-tab[data-tab="html"]').click();
+        return;
+      }
+    }
+
+    // Ctrl/Cmd + Shift + R -> Char rainbow
+    if (isMod(e) && e.shiftKey && (e.key === 'r' || e.key === 'R')) {
+      e.preventDefault();
+      document.getElementById('gf-html-rainbow').click();
+      return;
+    }
+
+    // Ctrl/Cmd + Shift + W -> Wavy
+    if (isMod(e) && e.shiftKey && (e.key === 'w' || e.key === 'W')) {
+      e.preventDefault();
+      document.getElementById('gf-html-wave').click();
+      return;
+    }
+
+    // Style shortcuts for some core styles
+    if (isMod(e) && !e.shiftKey && !e.altKey) {
+      const k = e.key.toLowerCase();
+      let styleKey = null;
+      if (k === 'b') styleKey = 'bold';
+      if (k === 'i') styleKey = 'cursive';
+      if (k === 'm') styleKey = 'monospace';
+      if (k === 'u') styleKey = 'bubble';
+      if (k === 'c') styleKey = 'cursed';
+      if (k === 'g') styleKey = 'glitch';
+      if (k === 'v') styleKey = 'voidrunic';
+
+      if (styleKey && textStyles[styleKey]) {
+        e.preventDefault();
+        const btn = document.querySelector(`.gf-style-btn[data-style="${styleKey}"]`);
+        if (btn) btn.click();
+      }
+    }
+  });
+
+  // Initial state
+  renderSymbols();
+  // ---------- Matrix-style Unicode background ----------
+
+  (function setupMatrix() {
+    const canvas = document.getElementById('gf-matrix-bg');
+    if (!canvas || !canvas.getContext) return;
+
+    const ctx = canvas.getContext('2d');
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Unicode characters for the rain
+    const chars = '★☆✦✧◆◇✪✫↑↓↕↘↙↗↖☀☠☢☣☮☯☹☺☻⚠♠♣♥♦♟♜♞♫♪✝';
+    const fontSize = 16;
+    let columns = Math.floor(canvas.width / fontSize);
+    let drops = new Array(columns).fill(0);
+const speed = 0.13; // smaller = slower, try 0.2–0.5
+
+
+    function draw() {
+      // Fading trail
+      ctx.fillStyle = 'rgba(30, 0, 100, 0.18)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#30ff80';
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+        ctx.fillText(text, x, y);
+
+        if (y > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        } else {
+    drops[i] += speed;   // <‑‑ only this line changed
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  })();
+
+</script>
+</body>
+</html>
