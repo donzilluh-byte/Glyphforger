@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GlyphForge – Text & Glyph Studio</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <style>
+    :root {
+      --gf-bg-deep: #03111f;
+      --gf-bg-wave: #0b2135;
+      --gf-bg-panel: #071829;
+      --gf-bg-panel-soft: rgba(7, 24, 41, 0.92);
+      --gf-bg-panel-lighter: rgba(10, 34, 55, 0.92);
+      --gf-accent: #2f6f8f;
+      --gf-accent-strong: #e2a766;
+      --gf-text: #f5f5f0;
+      --gf-muted: #a7b6c8;
+      --gf-symbol-bg: rgba(5, 23, 40, 0.92);
+      --gf-border: rgba(228, 222, 204, 0.14);
+      --gf-shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.65);
+      --gf-transition-fast: 120ms ease-out;
+    }
+
+    /* Great Wave theme (default) */
+    body.gf-theme-wave {
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%2303111f'/%3E%3Cpath d='M0 120 Q40 80 80 120 T160 120 V160 H0 Z' fill='%230b2135'/%3E%3Cpath d='M0 130 Q40 90 80 130 T160 130' fill='none' stroke='%232f6f8f' stroke-width='1.8' stroke-opacity='0.45'/%3E%3Cpath d='M20 118 q10 -12 24 -4 t24 -6' fill='none' stroke='%23e2a766' stroke-width='1.4' stroke-linecap='round' stroke-opacity='0.65'/%3E%3C/svg%3E");
+      background-size: 320px 320px;
+    }
+
+    /* Midnight theme */
+    body.gf-theme-midnight {
+      --gf-bg-deep: #020307;
+      --gf-bg-wave: #050713;
+      --gf-bg-panel: #050714;
+      --gf-bg-panel-soft: rgba(5, 7, 20, 0.96);
+      --gf-bg-panel-lighter: rgba(10, 12, 32, 0.96);
+      --gf-accent: #4f7cff;
+      --gf-accent-strong: #ff7ac2;
+      --gf-text: #f8f8ff;
+      --gf-muted: #a0a4c0;
+      --gf-symbol-bg: rgba(5, 7, 20, 0.96);
+      --gf-border: rgba(160, 164, 192, 0.30);
+      --gf-shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.75);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23020008'/%3E%3Cpath d='M0 32h64M32 0v64' stroke='%234f7cff' stroke-width='0.6' stroke-opacity='0.35'/%3E%3Cpath d='M16 0v64M48 0v64M0 16h64M0 48h64' stroke='%23ff7ac2' stroke-width='0.4' stroke-opacity='0.22'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 128px 128px;
+    }
+
+    /* Neon Grid theme */
+    body.gf-theme-neon {
+      --gf-bg-deep: #020008;
+      --gf-bg-wave: #050013;
+      --gf-bg-panel: #050013;
+      --gf-bg-panel-soft: rgba(5, 0, 19, 0.96);
+      --gf-bg-panel-lighter: rgba(10, 0, 30, 0.96);
+      --gf-accent: #5cffd8;
+      --gf-accent-strong: #ff7af2;
+      --gf-text: #fdfdff;
+      --gf-muted: #a4a5ff;
+      --gf-symbol-bg: rgba(5, 0, 19, 0.96);
+      --gf-border: rgba(164, 165, 255, 0.40);
+      --gf-shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.8);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23020008'/%3E%3Cpath d='M0 32h64M32 0v64' stroke='%235cffd8' stroke-width='0.6' stroke-opacity='0.4'/%3E%3Cpath d='M16 0v64M48 0v64M0 16h64M0 48h64' stroke='%23ff7af2' stroke-width='0.4' stroke-opacity='0.25'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 128px 128px;
+    }
+
+    /* Sakura theme */
+    body.gf-theme-sakura {
+      --gf-bg-deep: #1a1014;
+      --gf-bg-wave: #24141c;
+      --gf-bg-panel: #20121a;
+      --gf-bg-panel-soft: rgba(32, 18, 26, 0.96);
+      --gf-bg-panel-lighter: rgba(40, 22, 34, 0.96);
+      --gf-accent: #ff9bb3;
+      --gf-accent-strong: #ffd3e0;
+      --gf-text: #fff7fb;
+      --gf-muted: #e2b9c8;
+      --gf-symbol-bg: rgba(27, 15, 22, 0.96);
+      --gf-border: rgba(255, 211, 224, 0.40);
+      --gf-shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.75);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%231a1014'/%3E%3Ccircle cx='16' cy='20' r='2.2' fill='%23ff9bb3' fill-opacity='0.7'/%3E%3Ccircle cx='52' cy='10' r='1.6' fill='%23ffd3e0' fill-opacity='0.7'/%3E%3Ccircle cx='80' cy='40' r='2.4' fill='%23ff9bb3' fill-opacity='0.55'/%3E%3Ccircle cx='30' cy='60' r='2' fill='%23ffd3e0' fill-opacity='0.6'/%3E%3Ccircle cx='72' cy='76' r='1.8' fill='%23ff9bb3' fill-opacity='0.6'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 192px 192px;
+    }
+
+    /* Terminal theme */
+    body.gf-theme-terminal {
+      --gf-bg-deep: #020703;
+      --gf-bg-wave: #041009;
+      --gf-bg-panel: #041109;
+      --gf-bg-panel-soft: rgba(4, 11, 6, 0.96);
+      --gf-bg-panel-lighter: rgba(7, 17, 10, 0.96);
+      --gf-accent: #39ff14;
+      --gf-accent-strong: #72ff6c;
+      --gf-text: #e7ffe2;
+      --gf-muted: #90b992;
+      --gf-symbol-bg: rgba(3, 9, 5, 0.96);
+      --gf-border: rgba(114, 255, 108, 0.38);
+      --gf-shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.8);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Crect width='4' height='4' fill='%23020703'/%3E%3Crect y='2' width='4' height='1' fill='%23040f07'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    body.gf-theme-midnight .gf-header-inner,
+    body.gf-theme-neon .gf-header-inner,
+    body.gf-theme-sakura .gf-header-inner,
+    body.gf-theme-terminal .gf-header-inner {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-width: 420px;
+      min-height: 520px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background-color: var(--gf-bg-deep);
+      background-repeat: repeat;
+      color: var(--gf-text);
+      overflow: hidden;
+    }
+
+    #gf-globe-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: transparent;
+    }
+
+    .gf-header {
+      position: relative;
+      z-index: 2;
+      padding: 16px 20px 8px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .gf-header-inner {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(3, 17, 31, 0.9), rgba(11, 33, 53, 0.9));
+      border: 1px solid rgba(226, 167, 102, 0.28);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
+    }
+
+    .gf-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gf-logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 2px solid rgba(226, 167, 102, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(3, 17, 31, 0.8),
+        0 0 16px rgba(226, 167, 102, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 20%, #fdfaf3 0, #f3dfb9 20%, #103049 70%, #050d15 100%);
+    }
+
+    .gf-logo-g {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gf-accent-strong);
+      text-shadow:
+        0 0 8px rgba(226, 167, 102, 0.9),
+        0 0 16px rgba(47, 111, 143, 0.9);
+    }
+
+    .gf-logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .gf-name {
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .gf-tagline {
+      font-size: 11px;
+      color: var(--gf-muted);
+    }
+
+    .gf-main {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px 16px;
+      min-height: 420px;
+    }
+
+    .gf-panel {
+      position: relative;
+      width: 100%;
+      max-width: 1180px;
+      min-height: 360px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at top left, rgba(226, 167, 102, 0.25), transparent 55%),
+        linear-gradient(145deg, rgba(7, 24, 41, 0.96), rgba(9, 30, 49, 0.96));
+      border: 1px solid rgba(245, 239, 225, 0.12);
+      box-shadow: var(--gf-shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      overflow: hidden;
+    }
+
+    #gf-matrix-panel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .gf-panel-left,
+    .gf-panel-right {
+      position: relative;
+      z-index: 1;
+      padding: 16px 18px 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .gf-panel-left {
+      background: radial-gradient(circle at top left, rgba(239, 220, 191, 0.16), transparent 65%);
+      border-right: 1px solid rgba(245, 239, 225, 0.10);
+    }
+
+    .gf-panel-right {
+      background: radial-gradient(circle at top right, rgba(47, 111, 143, 0.20), transparent 65%);
+    }
+
+    .gf-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gf-muted);
+      margin-bottom: 4px;
+    }
+
+    .gf-label-inline {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .gf-label-note {
+      font-size: 11px;
+      color: rgba(167,182,200,0.9);
+    }
+
+    .gf-textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 239, 225, 0.16);
+      background: rgba(5, 19, 34, 0.96);
+      color: var(--gf-text);
+      padding: 8px 10px;
+      resize: vertical;
+      min-height: 86px;
+      font-size: 13px;
+      outline: none;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Mono", ui-monospace, monospace;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.6);
+    }
+
+    .gf-textarea:focus {
+      border-color: var(--gf-accent-strong);
+      box-shadow:
+        0 0 0 1px rgba(226, 167, 102, 0.85),
+        0 0 20px rgba(226, 167, 102, 0.55);
+    }
+
+    .gf-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .gf-row-space {
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .gf-row-center {
+      align-items: center;
+    }
+
+    .gf-column {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gf-column-tight {
+      align-items: flex-end;
+    }
+
+    .gf-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(245, 239, 225, 0.18);
+      background: rgba(6, 22, 37, 0.92);
+      color: var(--gf-text);
+      padding: 6px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      cursor: pointer;
+      transition:
+        background var(--gf-transition-fast),
+        border-color var(--gf-transition-fast),
+        transform var(--gf-transition-fast),
+        box-shadow var(--gf-transition-fast),
+        color var(--gf-transition-fast);
+      white-space: nowrap;
+    }
+
+    .gf-btn:hover {
+      background: rgba(47, 111, 143, 0.40);
+      border-color: rgba(226, 167, 102, 0.70);
+      box-shadow: 0 0 14px rgba(226, 167, 102, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .gf-btn-primary {
+      background: linear-gradient(135deg, var(--gf-accent), var(--gf-accent-strong));
+      border-color: transparent;
+    }
+
+    .gf-btn-primary:hover {
+      box-shadow: 0 0 20px rgba(226, 167, 102, 0.80);
+    }
+
+    .gf-btn-secondary {
+      background: rgba(6, 22, 37, 0.90);
+      border-color: rgba(245, 239, 225, 0.28);
+    }
+
+    .gf-btn-ghost {
+      background: transparent;
+      border-color: rgba(245, 239, 225, 0.26);
+    }
+
+    .gf-btn-full {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .gf-style-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .gf-style-btn {
+      flex: 0 0 auto;
+    }
+
+    .gf-style-active {
+      background: radial-gradient(circle at top, rgba(226, 167, 102, 0.52), rgba(47, 111, 143, 0.65));
+      border-color: rgba(245, 239, 225, 0.85);
+      box-shadow: 0 0 12px rgba(226, 167, 102, 0.80);
+    }
+
+    .gf-symbols-block {
+      margin-top: 12px;
+    }
+
+    .gf-symbol-set-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .gf-symbol-set-btn {
+      font-size: 10px;
+    }
+
+    .gf-symbol-set-active {
+      background: rgba(47, 111, 143, 0.42);
+      border-color: rgba(226, 167, 102, 0.80);
+    }
+
+    .gf-symbols {
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--gf-symbol-bg);
+      border: 1px dashed rgba(245, 239, 225, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 40px;
+    }
+
+    .gf-symbol-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(245, 239, 225, 0.40);
+      background: rgba(4, 20, 32, 0.96);
+      color: var(--gf-text);
+      padding: 3px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      transition:
+        background var(--gf-transition-fast),
+        transform var(--gf-transition-fast),
+        box-shadow var(--gf-transition-fast),
+        border-color var(--gf-transition-fast);
+    }
+
+    .gf-symbol-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(47, 111, 143, 0.60);
+      border-color: rgba(226, 167, 102, 0.90);
+      box-shadow: 0 0 14px rgba(226, 167, 102, 0.75);
+    }
+
+    .gf-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .gf-tab {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--gf-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      padding: 6px 0;
+      cursor: pointer;
+      transition:
+        background var(--gf-transition-fast),
+        color var(--gf-transition-fast),
+        border-color var(--gf-transition-fast);
+    }
+
+    .gf-tab-active {
+      background: rgba(6, 22, 37, 0.94);
+      border-color: rgba(245, 239, 225, 0.24);
+      color: var(--gf-text);
+    }
+
+    .gf-tab-panels {
+      margin-top: 4px;
+    }
+
+    .gf-tab-panel {
+      display: none;
+    }
+
+    .gf-tab-panel-active {
+      display: block;
+    }
+
+    .gf-checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--gf-muted);
+      cursor: pointer;
+    }
+
+    .gf-checkbox input[type="checkbox"] {
+      accent-color: var(--gf-accent-strong);
+    }
+
+    .gf-preview {
+      min-height: 60px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 239, 225, 0.18);
+      background: rgba(5, 19, 34, 0.96);
+      font-size: 14px;
+    }
+
+    .gf-divider {
+      margin: 14px 0 4px;
+      border-top: 1px dashed rgba(245, 239, 225, 0.28);
+    }
+
+    .gf-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      background: rgba(5, 19, 34, 0.96);
+      color: var(--gf-text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 239, 225, 0.26);
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 140ms ease-out, transform 140ms ease-out;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.85);
+      z-index: 9999;
+    }
+
+    .gf-toast-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gf-footer {
+      position: relative;
+      z-index: 2;
+      padding: 6px 16px 12px;
+      font-size: 11px;
+      color: var(--gf-muted);
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+      flex-wrap: wrap;
+    }
+
+    .gf-footer-sep {
+      opacity: 0.7;
+    }
+
+    .gf-html-button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      max-width: 100%;
+    }
+
+    .gf-gallery-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      padding-right: 4px;
+      overflow-y: auto;
+      margin-top: 4px;
+    }
+
+    .gf-gallery-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.3fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(4, 20, 32, 0.88);
+      border: 1px solid rgba(245, 239, 225, 0.14);
+    }
+
+    .gf-gallery-meta {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gf-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gf-gallery-preview {
+      font-size: 13px;
+      color: var(--gf-text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .gf-gallery-copy-btn {
+      padding-inline: 10px;
+      font-size: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .gf-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .gf-panel-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(245, 239, 225, 0.10);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gf-panel {
+        border-radius: 12px;
+        max-width: none;
+      }
+
+      .gf-main {
+        padding: 0 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body class="gf-theme-wave">
+
+<canvas id="gf-globe-bg"></canvas>
+
+<header class="gf-header">
+  <div class="gf-header-inner">
+    <div class="gf-logo">
+      <div class="gf-logo-mark">
+        <span class="gf-logo-g">G</span>
+      </div>
+      <div class="gf-logo-text">
+        <span class="gf-name">GlyphForge</span>
+        <span class="gf-tagline">Curses, waves & wireframes</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="gf-main">
+  <section class="gf-panel">
+    <canvas id="gf-matrix-panel"></canvas>
+
+    <div class="gf-panel-left">
+      <label class="gf-label" for="gf-source">Source text</label>
+      <textarea id="gf-source" class="gf-textarea" rows="5"
+        placeholder="Type or paste the text you want to forge…"></textarea>
+
+      <div class="gf-row gf-row-space">
+        <div>
+          <div class="gf-label">Unicode & ASCII styles</div>
+          <div class="gf-style-buttons" id="gf-style-buttons">
+            <button data-style="bold" class="gf-btn gf-style-btn gf-style-active">Bold</button>
+            <button data-style="cursive" class="gf-btn gf-style-btn">Cursive</button>
+            <button data-style="smallcaps" class="gf-btn gf-style-btn">Small caps</button>
+            <button data-style="monospace" class="gf-btn gf-style-btn">Mono</button>
+            <button data-style="bubble" class="gf-btn gf-style-btn">Bubble</button>
+            <button data-style="blackletter" class="gf-btn gf-style-btn">Blackletter</button>
+            <button data-style="double" class="gf-btn gf-style-btn">Double</button>
+            <button data-style="squares" class="gf-btn gf-style-btn">Squares</button>
+            <button data-style="superscript" class="gf-btn gf-style-btn">Super</button>
+            <button data-style="subscript" class="gf-btn gf-style-btn">Sub</button>
+            <button data-style="cursed" class="gf-btn gf-style-btn">Cursed</button>
+            <button data-style="glitch" class="gf-btn gf-style-btn">Glitch</button>
+            <button data-style="voidrunic" class="gf-btn gf-style-btn">Void runic</button>
+            <button data-style="upsidedown" class="gf-btn gf-style-btn">Upside down</button>
+            <button data-style="upsidedownLoose" class="gf-btn gf-style-btn">Upside loose</button>
+            <button data-style="redacted" class="gf-btn gf-style-btn">Redacted</button>
+            <button data-style="redactedSoft" class="gf-btn gf-style-btn">Redacted soft</button>
+            <button data-style="asciiBlock" class="gf-btn gf-style-btn">ASCII block</button>
+            <button data-style="asciiOutline" class="gf-btn gf-style-btn">ASCII outline</button>
+            <button data-style="asciiMini" class="gf-btn gf-style-btn">ASCII mini</button>
+          </div>
+        </div>
+        <div class="gf-column gf-column-tight" style="gap:4px;">
+          <label class="gf-checkbox">
+            <input type="checkbox" id="gf-auto-apply-style" checked>
+            <span>Live style preview</span>
+          </label>
+          <label class="gf-checkbox">
+            <input type="checkbox" id="gf-auto-copy" checked>
+            <span>Auto-copy styled text</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="gf-row">
+        <button id="gf-apply-style" class="gf-btn gf-btn-primary">Apply style (Ctrl+Enter)</button>
+        <button id="gf-copy-plain" class="gf-btn gf-btn-ghost">Copy plain</button>
+      </div>
+
+      <div class="gf-divider"></div>
+
+      <div class="gf-symbols-block">
+        <div class="gf-row gf-row-space">
+          <div>
+            <div class="gf-label">Symbols & Wingdings</div>
+            <div class="gf-symbol-set-buttons" id="gf-symbol-set-buttons">
+              <button data-set="basic" class="gf-btn gf-symbol-set-btn gf-symbol-set-active">Basic</button>
+              <button data-set="arrows" class="gf-btn gf-symbol-set-btn">Arrows</button>
+              <button data-set="decorative" class="gf-btn gf-symbol-set-btn">Decor</button>
+              <button data-set="math" class="gf-btn gf-symbol-set-btn">Math</button>
+              <button data-set="boxes" class="gf-btn gf-symbol-set-btn">Boxes</button>
+              <button data-set="lines" class="gf-btn gf-symbol-set-btn">Lines</button>
+              <button data-set="emoticons" class="gf-btn gf-symbol-set-btn">Emotes</button>
+              <button data-set="wingdings" class="gf-btn gf-symbol-set-btn">Wing-ish</button>
+              <button data-set="unique" class="gf-btn gf-symbol-set-btn">Unique</button>
+            </div>
+          </div>
+          <button id="gf-clear" class="gf-btn gf-btn-ghost">Clear</button>
+        </div>
+
+        <div id="gf-symbols" class="gf-symbols"></div>
+      </div>
+    </div>
+
+    <div class="gf-panel-right">
+      <div class="gf-tabs">
+        <button data-tab="styled" class="gf-tab gf-tab-active">Styled text</button>
+        <button data-tab="html" class="gf-tab">HTML effects</button>
+        <button data-tab="gallery" class="gf-tab">Gallery</button>
+      </div>
+
+      <div class="gf-tab-panels">
+        <div data-panel="styled" class="gf-tab-panel gf-tab-panel-active">
+          <label class="gf-label" for="gf-output">Styled output</label>
+          <textarea id="gf-output" class="gf-textarea" rows="7" readonly
+            placeholder="Your styled text (including ASCII banners) will appear here…"></textarea>
+          <button id="gf-copy-styled" class="gf-btn gf-btn-primary gf-btn-full">Copy styled</button>
+        </div>
+
+        <div data-panel="html" class="gf-tab-panel">
+          <div class="gf-row gf-row-space gf-row-center">
+            <div>
+              <div class="gf-label">Rich text HTML effects</div>
+              <div class="gf-label-note">
+                Generate HTML snippets you can paste into descriptions, email templates, or editors that accept HTML.
+              </div>
+            </div>
+            <div class="gf-html-button-row">
+              <button id="gf-html-rainbow" class="gf-btn gf-btn-primary">
+                Char rainbow
+              </button>
+              <button id="gf-html-wave" class="gf-btn gf-btn-primary">
+                Wavy
+              </button>
+              <button id="gf-html-rainbow-wave" class="gf-btn gf-btn-primary">
+                Rainbow + Wavy
+              </button>
+              <button id="gf-html-rainbow-word" class="gf-btn gf-btn-secondary">
+                Word rainbow
+              </button>
+              <button id="gf-html-outline" class="gf-btn gf-btn-secondary">
+                Outline
+              </button>
+              <button id="gf-html-shadow-rainbow" class="gf-btn gf-btn-secondary">
+                Shadow rainbow
+              </button>
+              <button id="gf-html-typewriter" class="gf-btn gf-btn-secondary">
+                Typewriter
+              </button>
+            </div>
+          </div>
+
+          <label class="gf-label" for="gf-html-output">HTML output</label>
+          <textarea id="gf-html-output" class="gf-textarea" rows="7" readonly
+            placeholder="Click an effect above to generate HTML you can copy into a rich editor."></textarea>
+
+          <div class="gf-label gf-label-inline" style="margin-top:8px;">
+            Preview
+            <span class="gf-label-note">Rendered from the HTML above</span>
+          </div>
+          <div id="gf-html-preview" class="gf-preview"></div>
+
+          <button id="gf-copy-html" class="gf-btn gf-btn-secondary gf-btn-full" style="margin-top:6px;">
+            Copy HTML
+          </button>
+        </div>
+
+        <div data-panel="gallery" class="gf-tab-panel">
+          <div class="gf-label">Live style gallery</div>
+          <div class="gf-label-note" style="margin-bottom:6px;">
+            See your text rendered in multiple Unicode styles at once. Click copy to grab any variant.
+          </div>
+          <div id="gf-gallery-list" class="gf-gallery-list"></div>
+        </div>
+      </div>
+
+      <div id="gf-toast" class="gf-toast" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="gf-footer">
+  <span>GlyphForge</span>
+  <span class="gf-footer-sep">•</span>
+  <span>Keyboard: Ctrl+Enter style, Ctrl+Shift+R/W HTML, Ctrl+B/C/I/M/U/G/V for core styles</span>
+  <span class="gf-footer-sep">•</span>
+  <label class="gf-checkbox">
+    <span style="margin-right:4px;">Theme</span>
+    <select id="gf-theme-select" style="background:transparent;border:none;color:inherit;font-size:11px;">
+      <option value="wave">Great Wave</option>
+      <option value="midnight">Midnight</option>
+      <option value="neon">Neon Grid</option>
+      <option value="sakura">Sakura</option>
+      <option value="terminal">Terminal</option>
+    </select>
+  </label>
+</footer>
+
+<script>
+  const textStyles = {
+    bold: (text) => {
+      const map = {
+        'a':'𝐚','b':'𝐛','c':'𝐜','d':'𝐝','e':'𝐞','f':'𝐟','g':'𝐠','h':'𝐡',
+        'i':'𝐢','j':'𝐣','k':'𝐤','l':'𝐥','m':'𝐦','n':'𝐧','o':'𝐨','p':'𝐩',
+        'q':'𝐪','r':'𝐫','s':'𝐬','t':'𝐭','u':'𝐮','v':'𝐯','w':'𝐰','x':'𝐱',
+        'y':'𝐲','z':'𝐳',
+        'A':'𝐀','B':'𝐁','C':'𝐂','D':'𝐃','E':'𝐄','F':'𝐅','G':'𝐆','H':'𝐇',
+        'I':'𝐈','J':'𝐉','K':'𝐊','L':'𝐋','M':'𝐌','N':'𝐍','O':'𝐎','P':'𝐏',
+        'Q':'𝐐','R':'𝐑','S':'𝐒','T':'𝐓','U':'𝐔','V':'𝐕','W':'𝐖','X':'𝐗',
+        'Y':'𝐘','Z':'𝐙',
+        '0':'𝟎','1':'𝟏','2':'𝟐','3':'𝟑','4':'𝟒','5':'𝟓','6':'𝟔','7':'𝟕','8':'𝟖','9':'𝟗'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    cursive: (text) => {
+      const map = {
+        'a':'𝓪','b':'𝓫','c':'𝓬','d':'𝓭','e':'𝓮','f':'𝓯','g':'𝓰','h':'𝓱',
+        'i':'𝓲','j':'𝓳','k':'𝓴','l':'𝓵','m':'𝓶','n':'𝓷','o':'𝓸','p':'𝓹',
+        'q':'𝓺','r':'𝓻','s':'𝓼','t':'𝓽','u':'𝓾','v':'𝓿','w':'𝔀','x':'𝔁',
+        'y':'𝔂','z':'𝔃',
+        'A':'𝓐','B':'𝓑','C':'𝓒','D':'𝓓','E':'𝓔','F':'𝓕','G':'𝓖','H':'𝓗',
+        'I':'𝓘','J':'𝓙','K':'𝓚','L':'𝓛','M':'𝓜','N':'𝓝','O':'𝓞','P':'𝓟',
+        'Q':'𝓠','R':'𝓡','S':'𝓢','T':'𝓣','U':'𝓤','V':'𝓥','W':'𝓦','X':'𝓧',
+        'Y':'𝓨','Z':'𝓩'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    smallcaps: (text) => {
+      const map = {
+        'a':'ᴀ','b':'ʙ','c':'ᴄ','d':'ᴅ','e':'ᴇ','f':'ғ','g':'ɢ','h':'ʜ','i':'ɪ','j':'ᴊ',
+        'k':'ᴋ','l':'ʟ','m':'ᴍ','n':'ɴ','o':'ᴏ','p':'ᴘ','q':'ǫ','r':'ʀ','s':'s','t':'ᴛ',
+        'u':'ᴜ','v':'ᴠ','w':'ᴡ','x':'x','y':'ʏ','z':'ᴢ'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    monospace: (text) => {
+      const map = {
+        'a':'𝚊','b':'𝚋','c':'𝚌','d':'𝚍','e':'𝚎','f':'𝚏','g':'𝚐','h':'𝚑','i':'𝚒','j':'𝚓',
+        'k':'𝚔','l':'𝚕','m':'𝚖','n':'𝚗','o':'𝚘','p':'𝚙','q':'𝚚','r':'𝚛','s':'𝚜','t':'𝚝',
+        'u':'𝚞','v':'𝚟','w':'𝚠','x':'𝚡','y':'𝚢','z':'𝚣',
+        'A':'𝙰','B':'𝙱','C':'𝙲','D':'𝙳','E':'𝙴','F':'𝙵','G':'𝙶','H':'𝙷','I':'𝙸','J':'𝙹',
+        'K':'𝙺','L':'𝙻','M':'𝙼','N':'𝙽','O':'𝙾','P':'𝙿','Q':'𝚀','R':'𝚁','S':'𝚂','T':'𝚃',
+        'U':'𝚄','V':'𝚅','W':'𝚆','X':'𝚇','Y':'𝚈','Z':'𝚉',
+        '0':'𝟶','1':'𝟷','2':'𝟸','3':'𝟹','4':'𝟺','5':'𝟻','6':'𝟼','7':'𝟽','8':'𝟾','9':'𝟿'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    bubble: (text) => {
+      const map = {
+        'a':'ⓐ','b':'ⓑ','c':'ⓒ','d':'ⓓ','e':'ⓔ','f':'ⓕ','g':'ⓖ','h':'ⓗ','i':'ⓘ','j':'ⓙ',
+        'k':'ⓚ','l':'ⓛ','m':'ⓜ','n':'ⓝ','o':'ⓞ','p':'ⓟ','q':'ⓠ','r':'ⓡ','s':'ⓢ','t':'ⓣ',
+        'u':'ⓤ','v':'ⓥ','w':'ⓦ','x':'ⓧ','y':'ⓨ','z':'ⓩ',
+        'A':'Ⓐ','B':'Ⓑ','C':'Ⓒ','D':'Ⓓ','E':'Ⓔ','F':'Ⓕ','G':'Ⓖ','H':'Ⓗ','I':'Ⓘ','J':'Ⓙ',
+        'K':'Ⓚ','L':'Ⓛ','M':'Ⓜ','N':'Ⓝ','O':'Ⓞ','P':'Ⓟ','Q':'Ⓠ','R':'Ⓡ','S':'Ⓢ','T':'Ⓣ',
+        'U':'Ⓤ','V':'Ⓥ','W':'Ⓦ','X':'Ⓧ','Y':'Ⓨ','Z':'Ⓩ',
+        '0':'⓪','1':'①','2':'②','3':'③','4':'④','5':'⑤','6':'⑥','7':'⑦','8':'⑧','9':'⑨'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    blackletter: (text) => {
+      const map = {
+        'a':'𝔞','b':'𝔟','c':'𝔠','d':'𝔡','e':'𝔢','f':'𝔣','g':'𝔤','h':'𝔥',
+        'i':'𝔦','j':'𝔧','k':'𝔨','l':'𝔩','m':'𝔪','n':'𝔫','o':'𝔬','p':'𝔭',
+        'q':'𝔮','r':'𝔯','s':'𝔰','t':'𝔱','u':'𝔲','v':'𝔳','w':'𝔴','x':'𝔵',
+        'y':'𝔶','z':'𝔷',
+        'A':'𝔄','B':'𝔅','C':'ℭ','D':'𝔇','E':'𝔈','F':'𝔉','G':'𝔊','H':'ℌ',
+        'I':'ℑ','J':'𝔍','K':'𝔎','L':'𝔏','M':'𝔐','N':'𝔑','O':'𝔒','P':'𝔓',
+        'Q':'𝔔','R':'ℜ','S':'𝔖','T':'𝔗','U':'𝔘','V':'𝔙','W':'𝔚','X':'𝔛',
+        'Y':'𝔜','Z':'ℨ'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    double: (text) => {
+      const map = {
+        'a':'𝕒','b':'𝕓','c':'𝕔','d':'𝕕','e':'𝕖','f':'𝕗','g':'𝕘','h':'𝕙',
+        'i':'𝕚','j':'𝕛','k':'𝕜','l':'𝕝','m':'𝕞','n':'𝕟','o':'𝕠','p':'𝕡',
+        'q':'𝕢','r':'𝕣','s':'𝕤','t':'𝕥','u':'𝕦','v':'𝕧','w':'𝕨','x':'𝕩',
+        'y':'𝕪','z':'𝕫',
+        'A':'𝔸','B':'𝔹','C':'ℂ','D':'𝔻','E':'𝔼','F':'𝔽','G':'𝔾','H':'ℍ',
+        'I':'𝕀','J':'𝕁','K':'𝕂','L':'𝕃','M':'𝕄','N':'ℕ','O':'𝕆','P':'ℙ',
+        'Q':'ℚ','R':'ℝ','S':'𝕊','T':'𝕋','U':'𝕌','V':'𝕍','W':'𝕎','X':'𝕏',
+        'Y':'𝕐','Z':'ℤ',
+        '0':'𝟘','1':'𝟙','2':'𝟚','3':'𝟛','4':'𝟜','5':'𝟝','6':'𝟞','7':'𝟟','8':'𝟠','9':'𝟡'
+      };
+      return text.split('').map(c => map[c] || c).join('');
+    },
+    squares: (text) => {
+      const map = {
+        'a':'🅰','b':'🅱','c':'🅲','d':'🅳','e':'🅴','f':'🅵','g':'🅶','h':'🅷',
+        'i':'🅸','j':'🅹','k':'🅺','l':'🅻','m':'🅼','n':'🅽','o':'🅾','p':'🅿',
+        'q':'🆀','r':'🆁','s':'🆂','t':'🆃','u':'🆄','v':'🆅','w':'🆆','x':'🆇',
+        'y':'🆈','z':'🆉',
+        '0':'⓿','1':'❶','2':'❷','3':'❸','4':'❹','5':'❺','6':'❻','7':'❼','8':'❽','9':'❾'
+      };
+      return text.split('').map(c => {
+        const lower = c.toLowerCase();
+        return map[lower] || map[c] || c;
+      }).join('');
+    },
+    superscript: (text) => {
+      const map = {
+        'a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','f':'ᶠ','g':'ᵍ','h':'ʰ','i':'ⁱ','j':'ʲ',
+        'k':'ᵏ','l':'ˡ','m':'ᵐ','n':'ⁿ','o':'ᵒ','p':'ᵖ','r':'ʳ','s':'ˢ','t':'ᵗ',
+        'u':'ᵘ','v':'ᵛ','w':'ʷ','x':'ˣ','y':'ʸ','z':'ᶻ',
+        '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'
+      };
+      return text.split('').map(c => map[c.toLowerCase()] || map[c] || c).join('');
+    },
+    subscript: (text) => {
+      const map = {
+        'a':'ₐ','e':'ₑ','h':'ₕ','i':'ᵢ','j':'ⱼ','k':'ₖ','l':'ₗ','m':'ₘ','n':'ₙ','o':'ₒ',
+        'p':'ₚ','r':'ᵣ','s':'ₛ','t':'ₜ','u':'ᵤ','v':'ᵥ','x':'ₓ',
+        '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'
+      };
+      return text.split('').map(c => map[c.toLowerCase()] || map[c] || c).join('');
+    },
+    cursed: (text) => {
+      const up = ['\u030d','\u030e','\u0304','\u0305','\u033f','\u0311','\u0306','\u0310','\u0352','\u0357','\u0351','\u0307','\u0308','\u030a','\u0342','\u0343','\u0344','\u034a','\u034b','\u034c','\u0303','\u0302','\u030c','\u0350','\u0300','\u0301','\u030b','\u030f','\u0312','\u0313','\u0314','\u033d','\u0309','\u0363','\u0364','\u0365','\u0366','\u0367','\u0368','\u0369','\u036a','\u036b','\u036c','\u036d','\u036e','\u036f','\u033e','\u035b','\u0346','\u031a'];
+      const mid = ['\u0315','\u031b','\u0340','\u0341','\u0358','\u0321','\u0322','\u0327','\u0328','\u0334','\u0335','\u0336','\u034f','\u035c','\u035d','\u035e','\u035f','\u0360','\u0362','\u0338','\u0337','\u0361','\u0489'];
+      const down = ['\u0316','\u0317','\u0318','\u0319','\u031c','\u031d','\u031e','\u031f','\u0320','\u0324','\u0325','\u0326','\u0329','\u032a','\u032b','\u032c','\u032d','\u032e','\u032f','\u0330','\u0331','\u0332','\u0333','\u0339','\u033a','\u033b','\u033c','\u0345','\u0347','\u0348','\u0349','\u034d','\u034e','\u0353','\u0354','\u0355','\u0356','\u0359','\u035a','\u0323'];
+      function rand(arr, n) {
+        let out = '';
+        for (let i = 0; i < n; i++) {
+          out += arr[Math.floor(Math.random() * arr.length)];
+        }
+        return out;
+      }
+      return text.split('').map(ch => {
+        if (ch === ' ') return ch;
+        return ch + rand(up, 2) + rand(mid, 1) + rand(down, 2);
+      }).join('');
+    },
+    glitch: (text) => {
+      const distort = ['\u0335','\u0336','\u0337','\u0338','\u034f'];
+      const alt = {
+        'A':'ᴀ','B':'ʙ','C':'ᶜ','D':'ᴅ','E':'ᴇ','F':'ғ','G':'ɢ','H':'ʜ',
+        'I':'ɪ','J':'ᴊ','K':'ᴋ','L':'ʟ','M':'ᴍ','N':'ɴ','O':'ᴏ','P':'ᴘ',
+        'Q':'ǫ','R':'ʀ','S':'s','T':'ᴛ','U':'ᴜ','V':'ᴠ','W':'ᴡ','X':'x',
+        'Y':'ʏ','Z':'ᴢ'
+      };
+      function randOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      return text.split('').map(ch => {
+        if (ch === ' ') return ch;
+        const base = alt[ch] || alt[ch.toUpperCase()] || ch;
+        const marks = randOne(distort) + (Math.random() < 0.5 ? randOne(distort) : '');
+        return base + marks;
+      }).join('');
+    },
+    voidrunic: (text) => {
+      const map = {
+        'a':'ᚨ','b':'ᛒ','c':'ᛍ','d':'ᛞ','e':'ᛖ','f':'ᚠ','g':'ᚷ','h':'ᚺ',
+        'i':'ᛁ','j':'ᛃ','k':'ᚲ','l':'ᛚ','m':'ᛗ','n':'ᚾ','o':'ᛟ','p':'ᛈ',
+        'q':'Ⴓ','r':'ᚱ','s':'ᛋ','t':'ᛏ','u':'ᚢ','v':'ᚡ','w':'ᚹ','x':'ᛪ',
+        'y':'ᛦ','z':'ᛉ'
+      };
+      return text.split('').map(c => map[c.toLowerCase()] || c).join('');
+    },
+    upsidedown: (text) => {
+      const map = {
+        'a':'ɐ','b':'q','c':'ɔ','d':'p','e':'ǝ','f':'ɟ','g':'ƃ','h':'ɥ','i':'ᴉ','j':'ɾ',
+        'k':'ʞ','l':'ʃ','m':'ɯ','n':'u','o':'o','p':'d','q':'b','r':'ɹ','s':'s','t':'ʇ',
+        'u':'n','v':'ʌ','w':'ʍ','x':'x','y':'ʎ','z':'z',
+        'A':'∀','B':'𐐒','C':'Ɔ','D':'◖','E':'Ǝ','F':'Ⅎ','G':'פ','H':'H','I':'I','J':'ſ',
+        'K':'ʞ','L':'˥','M':'W','N':'N','O':'O','P':'Ԁ','Q':'Ό','R':'ᴚ','S':'S','T':'┴',
+        'U':'∩','V':'Λ','W':'M','X':'X','Y':'⅄','Z':'Z',
+        '0':'0','1':'Ɩ','2':'ᄅ','3':'Ɛ','4':'ㄣ','5':'ϛ','6':'9','7':'ㄥ','8':'8','9':'6',
+        '.':'˙',',':'\'','\'':',','"':',,','`':',','!':'¡','?':'¿',
+        '(':')',')':'(','[':']',']':'[','{':'}','}':'{',
+        '<':'>','>':'<','&':'⅋','_':'‾'
+      };
+      const chars = text.split('').map(ch => map[ch] || map[ch.toLowerCase()] || ch);
+      return chars.reverse().join('');
+    },
+    upsidedownLoose: (text) => {
+      const map = {
+        'a':'ɐ','b':'q','c':'ɔ','d':'p','e':'ǝ','f':'ɟ','g':'ƃ','h':'ɥ','i':'ᴉ','j':'ɾ',
+        'k':'ʞ','l':'ʃ','m':'ɯ','n':'u','o':'o','p':'d','q':'b','r':'ɹ','s':'s','t':'ʇ',
+        'u':'n','v':'ʌ','w':'ʍ','x':'x','y':'ʎ','z':'z',
+        'A':'∀','B':'𐐒','C':'Ɔ','D':'◖','E':'Ǝ','F':'Ⅎ','G':'פ','H':'H','I':'I','J':'ſ',
+        'K':'ʞ','L':'˥','M':'W','N':'N','O':'O','P':'Ԁ','Q':'Ό','R':'ᴚ','S':'S','T':'┴',
+        'U':'∩','V':'Λ','W':'M','X':'X','Y':'⅄','Z':'Z'
+      };
+      return text.split('').map(ch => map[ch] || map[ch.toLowerCase()] || ch).join('');
+    },
+    redacted: (text) => {
+      const block = '█';
+      return text.split('').map(ch => {
+        if (/\s/.test(ch)) return ch;
+        if (/[.,!?;:()"'`-]/.test(ch)) return ch;
+        return block;
+      }).join('');
+    },
+    redactedSoft: (text) => {
+      const block = '█';
+      return text.split(/(\s+)/).map(token => {
+        if (!token.trim()) return token;
+        if (token.length <= 2) return block.repeat(token.length);
+        const chars = token.split('');
+        for (let i = 1; i < chars.length - 1; i++) {
+          if (/[A-Za-z0-9]/.test(chars[i])) chars[i] = block;
+        }
+        return chars.join('');
+      }).join('');
+    },
+    asciiBlock: (text) => {
+      const font = {
+        'A': ['  ██  ',' ████ ','██  ██','██████','██  ██'],
+        'B': ['████ ','██  ██','████ ','██  ██','████ '],
+        'C': [' ████','██   ','██   ','██   ',' ████'],
+        'D': ['████ ','██  ██','██  ██','██  ██','████ '],
+        'E': ['█████','██   ','████ ','██   ','█████'],
+        'F': ['█████','██   ','████ ','██   ','██   '],
+        'G': [' ████','██   ','██ ███','██  ██',' ████'],
+        'H': ['██  ██','██  ██','██████','██  ██','██  ██'],
+        'I': ['██','██','██','██','██'],
+        'J': ['   ██','   ██','   ██','██ ██',' ███ '],
+        'K': ['██  ██','██ ██ ','████  ','██ ██ ','██  ██'],
+        'L': ['██   ','██   ','██   ','██   ','█████'],
+        'M': ['██   ██','███ ███','██ █ ██','██   ██','██   ██'],
+        'N': ['██   ██','███  ██','██ █ ██','██  ███','██   ██'],
+        'O': [' ████ ','██  ██','██  ██','██  ██',' ████ '],
+        'P': ['████ ','██  ██','████ ','██   ','██   '],
+        'Q': [' ████ ','██  ██','██  ██','██ ███',' █████'],
+        'R': ['████ ','██  ██','████ ','██ ██ ','██  ██'],
+        'S': [' ████','██   ',' ███ ','   ██','████ '],
+        'T': ['██████','  ██  ','  ██  ','  ██  ','  ██  '],
+        'U': ['██  ██','██  ██','██  ██','██  ██',' ████ '],
+        'V': ['██  ██','██  ██','██  ██',' ████','  ██ '],
+        'W': ['██   ██','██   ██','██ █ ██','███ ███','██   ██'],
+        'X': ['██  ██',' ██ ██','  ███ ',' ██ ██','██  ██'],
+        'Y': ['██  ██',' ██ ██','  ███ ','  ██  ','  ██  '],
+        'Z': ['██████','   ██ ','  ██  ',' ██   ','██████'],
+        ' ': ['  ','  ','  ','  ','  ']
+      };
+      const lines = ['', '', '', '', ''];
+      const upper = text.toUpperCase();
+      for (const ch of upper) {
+        const glyph = font[ch] || font[' '];
+        for (let i = 0; i < 5; i++) {
+          lines[i] += glyph[i] + '  ';
+        }
+      }
+      return lines.join('\n');
+    },
+    asciiOutline: (text) => {
+      const font = {
+        'A': ['  █  ',' █ █ ','█   █','█████','█   █'],
+        'B': ['████ ','█   █','████ ','█   █','████ '],
+        'C': [' ███ ','█   █','█    ','█   █',' ███ '],
+        'D': ['████ ','█   █','█   █','█   █','████ '],
+        'E': ['█████','█    ','███  ','█    ','█████'],
+        'F': ['█████','█    ','███  ','█    ','█    '],
+        'G': [' ███ ','█    ','█ ███','█   █',' ███ '],
+        'H': ['█   █','█   █','█████','█   █','█   █'],
+        'I': ['███',' █ ',' █ ',' █ ','███'],
+        'J': ['  █','  █','  █','█ █',' █ '],
+        'K': ['█  █','█ █ ','██  ','█ █ ','█  █'],
+        'L': ['█    ','█    ','█    ','█    ','█████'],
+        'M': ['█   █','██ ██','█ █ █','█   █','█   █'],
+        'N': ['█   █','██  █','█ █ █','█  ██','█   █'],
+        'O': [' ███ ','█   █','█   █','█   █',' ███ '],
+        'P': ['████ ','█   █','████ ','█    ','█    '],
+        'Q': [' ███ ','█   █','█   █','█  ██',' ████'],
+        'R': ['████ ','█   █','████ ','█ █  ','█  █ '],
+        'S': [' ███','█   ',' ███','    █','███ '],
+        'T': ['█████','  █  ','  █  ','  █  ','  █  '],
+        'U': ['█   █','█   █','█   █','█   █',' ███ '],
+        'V': ['█   █','█   █','█   █',' █ █ ','  █  '],
+        'W': ['█   █','█   █','█   █','██ ██','█   █'],
+        'X': ['█   █',' █ █ ','  █  ',' █ █ ','█   █'],
+        'Y': ['█   █',' █ █ ','  █  ','  █  ','  █  '],
+        'Z': ['█████','   █ ','  █  ',' █   ','█████'],
+        ' ': ['  ','  ','  ','  ','  ']
+      };
+      const lines = ['', '', '', '', ''];
+      const upper = text.toUpperCase();
+      for (const ch of upper) {
+        const glyph = font[ch] || font[' '];
+        for (let i = 0; i < 5; i++) {
+          lines[i] += glyph[i] + '  ';
+        }
+      }
+      return lines.join('\n');
+    },
+    asciiMini: (text) => {
+      const font = {
+        'A': [' /\\ ','/  \\','/ /\\','/ __','/_/ '],
+        'B': ['|‾‾\\','|__/','|‾‾\\','|__/','    '],
+        'C': [' /‾‾','/   ','|   ','\\__ ','    '],
+        'D': ['|‾\\ ','|  \\','|  /','|_/ ','    '],
+        'E': ['|‾‾','|__','|‾ ','|__','   '],
+        'F': ['|‾‾','|__','|‾ ','|  ','   '],
+        'G': [' /‾‾','/   ','| __','\\__/','    '],
+        'H': ['|  |','|__|','|  |','|  |','    '],
+        'I': ['|','|','|','|',' '],
+        'J': ['  |','  |','  |','\\_|','   '],
+        'K': ['| /','|/ ','|\\ ','| \\','   '],
+        'L': ['|   ','|   ','|   ','|__ ','    '],
+        'M': ['|\\/|','|  |','|  |','|  |','    '],
+        'N': ['|\\ |','| \\|','|  |','|  |','    '],
+        'O': [' /\\ ','/  \\','|  |','\\__/','    '],
+        'P': ['|‾\\ ','|_/ ','|   ','|   ','    '],
+        'Q': [' /\\ ','/  \\','|  |','\\_\\|','    '],
+        'R': ['|‾\\ ','|_/ ','|\\  ','| \\ ','    '],
+        'S': [' /‾','/  ','\\  ',' \\_','   '],
+        'T': ['‾|‾',' | ',' | ',' | ','   '],
+        'U': ['|  |','|  |','|  |','\\__/','    '],
+        'V': ['|  |','|  |',' \\ /','  V ','    '],
+        'W': ['|  |','|  |','|  |','\\/\\/','    '],
+        'X': ['\\ /',' V ',' ^ ','/ \\','   '],
+        'Y': ['\\ /',' V ',' | ',' | ','   '],
+        'Z': ['‾‾/',' / ','/  ','/__','   '],
+        ' ': ['  ','  ','  ','  ','  ']
+      };
+      const lines = ['', '', '', '', ''];
+      const upper = text.toUpperCase();
+      for (const ch of upper) {
+        const glyph = font[ch] || font[' '];
+        for (let i = 0; i < 5; i++) {
+          lines[i] += glyph[i] + ' ';
+        }
+      }
+      return lines.join('\n');
+    }
+  };
+
+  const symbolSets = {
+    basic: ['★','☆','✦','✧','◆','◇','✪','✫'],
+    arrows: ['←','→','↑','↓','↔','↕','↖','↗','↘','↙'],
+    decorative: ['✪','✬','✭','✮','✯','✰','❂','❈','❉','❖','❁','❃'],
+    math: ['∑','√','∞','±','×','÷','≈','≠','≤','≥','π','µ','∂','∫'],
+    boxes: ['▢','▣','▤','▥','▦','▧','▨','▩','▰','▱'],
+    lines: ['─','━','│','┃','┌','┐','└','┘','├','┤','┬','┴','┼'],
+    emoticons: [
+      ':-)', ':-(', ';-)', ':-D', ':-P',
+      '(O.o)', '(o_O)', '¯\\_(ツ)_/¯',
+      '(>_<)', '(¬_¬)', '¯\\(°_o)/¯',
+      '(╯°□°）╯︵ ┻━┻', '┬─┬ ノ( ゜-゜ノ )',
+      '(ᵔᴥᵔ)', '(•‿•)', '(づ｡◕‿‿◕｡)づ'
+    ],
+    wingdings: [
+      '☀','☁','☂','☃','☎','✉','✈','✂','✍','✏',
+      '☠','☢','☣','☮','☯','☹','☺','☻','⚑','⚠',
+      '♠','♣','♥','♦','♟','♜','♞','♫','♪','✝'
+    ],
+    unique: [
+      '꧁','꧂','༺','༻','᯽','ೄ','࿇','𓂀','𓆣','𓆩','𓆪',
+      '𓃰','𓃵','𓃭','𓆸','𓁹','𓂻','𓃠','𓅓','𓃹'
+    ]
+  };
+
+  function escapeHTML(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function textToSpans(text) {
+    const spans = [];
+    for (const ch of text) {
+      spans.push({ ch, style: {} });
+    }
+    return spans;
+  }
+
+  function spansToHTML(spans) {
+    return spans.map(s => {
+      const safeChar = escapeHTML(s.ch);
+      const styleObj = s.style || {};
+      const keys = Object.keys(styleObj);
+      if (!keys.length) return safeChar;
+      const styleStr = keys.map(k => {
+        const cssKey = k.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+        return `${cssKey}:${styleObj[k]}`;
+      }).join(';');
+      return `<span style="${styleStr}">${safeChar}</span>`;
+    }).join('');
+  }
+
+  function effectRainbowChar(spans) {
+    const colors = ['#2f6f8f', '#e2a766', '#f5f5f0', '#2f6f8f', '#e2a766', '#f5f5f0'];
+    let idx = 0;
+    return spans.map(s => {
+      if (s.ch === ' ') return s;
+      const color = colors[idx % colors.length];
+      idx++;
+      return {
+        ...s,
+        style: { ...(s.style || {}), color }
+      };
+    });
+  }
+
+  function effectRainbowWord(spans) {
+    const colors = ['#2f6f8f', '#e2a766', '#f5f5f0', '#2f6f8f', '#e2a766', '#f5f5f0'];
+    let idx = 0;
+    let wordIndex = -1;
+    return spans.map(s => {
+      if (s.ch === ' ') {
+        wordIndex = -1;
+        return s;
+      }
+      if (wordIndex === -1) {
+        wordIndex = ++idx;
+      }
+      const color = colors[(wordIndex - 1) % colors.length];
+      return {
+        ...s,
+        style: { ...(s.style || {}), color }
+      };
+    });
+  }
+
+  function effectWave(spans) {
+    const amp = 6;
+    const step = 0.5;
+    return spans.map((s, i) => {
+      if (s.ch === ' ') return s;
+      const dy = Math.round(Math.sin(i * step) * amp);
+      return {
+        ...s,
+        style: {
+          ...(s.style || {}),
+          display: 'inline-block',
+          position: 'relative',
+          top: `${dy}px`
+        }
+      };
+    });
+  }
+
+  function effectOutline(spans) {
+    return spans.map(s => ({
+      ...s,
+      style: {
+        ...(s.style || {}),
+        color: 'transparent',
+        WebkitTextStroke: '1px #f5f5f0',
+        letterSpacing: '0.08em'
+      }
+    }));
+  }
+
+  function effectShadowRainbow(spans) {
+    const colors = ['#2f6f8f', '#e2a766', '#f5f5f0', '#2f6f8f', '#e2a766', '#f5f5f0'];
+    const radius = 4;
+    const shadows = colors.map((color, i) => {
+      const angle = (Math.PI * 2 * i) / colors.length;
+      const x = Math.round(Math.cos(angle) * radius);
+      const y = Math.round(Math.sin(angle) * radius);
+      return `${x}px ${y}px 0 ${color}`;
+    }).join(',');
+    return spans.map(s => ({
+      ...s,
+      style: {
+        ...(s.style || {}),
+        color: '#f5f5f0',
+        textShadow: shadows
+      }
+    }));
+  }
+
+  function effectTypewriter(spans) {
+    return spans.map(s => ({
+      ...s,
+      style: {
+        ...(s.style || {}),
+        fontFamily: 'monospace',
+        letterSpacing: '0.2em',
+        whiteSpace: 'pre'
+      }
+    }));
+  }
+
+  function composeEffects(text, effects) {
+    let spans = textToSpans(text);
+    for (const fn of effects) {
+      spans = fn(spans);
+    }
+    return spansToHTML(spans);
+  }
+
+  function copyToClipboard(str) {
+    if (!str) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(() => {
+        showToast('Copied to clipboard');
+      }).catch(() => {
+        showToast('Unable to copy to clipboard');
+      });
+    } else {
+      showToast('Clipboard API not available');
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    const el = document.getElementById('gf-toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('gf-toast-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('gf-toast-visible');
+    }, 1800);
+  }
+
+  const src = document.getElementById('gf-source');
+  const out = document.getElementById('gf-output');
+  const htmlOut = document.getElementById('gf-html-output');
+  const htmlPreview = document.getElementById('gf-html-preview');
+  const autoApplyCheckbox = document.getElementById('gf-auto-apply-style');
+  const autoCopyCheckbox = document.getElementById('gf-auto-copy');
+  const symbolsContainer = document.getElementById('gf-symbols');
+  const galleryList = document.getElementById('gf-gallery-list');
+  const themeSelect = document.getElementById('gf-theme-select');
+  const THEME_KEY = 'glyphforge_theme';
+  const THEMES = ['wave', 'midnight', 'neon', 'sakura', 'terminal'];
+
+  let currentStyle = 'bold';
+  let currentSymbols = 'basic';
+
+  const galleryStyles = [
+    'bold','cursive','smallcaps','monospace','bubble','blackletter','double',
+    'squares','superscript','subscript','cursed','glitch','voidrunic',
+    'upsidedown','upsidedownLoose','redacted','redactedSoft',
+    'asciiBlock','asciiOutline','asciiMini'
+  ];
+
+  function renderSymbols() {
+    symbolsContainer.innerHTML = '';
+    const set = symbolSets[currentSymbols] || [];
+    set.forEach(sym => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gf-symbol-btn';
+      btn.textContent = sym;
+      btn.addEventListener('click', () => {
+        const start = src.selectionStart ?? src.value.length;
+        const end = src.selectionEnd ?? src.value.length;
+        const val = src.value;
+        src.value = val.slice(0, start) + sym + val.slice(end);
+        const pos = start + sym.length;
+        src.selectionStart = src.selectionEnd = pos;
+        src.focus();
+      });
+      symbolsContainer.appendChild(btn);
+    });
+  }
+
+  function renderGallery() {
+    if (!galleryList) return;
+    const baseText = src.value || 'GlyphForge preview';
+    galleryList.innerHTML = '';
+    galleryStyles.forEach(key => {
+      const fn = textStyles[key];
+      if (!fn) return;
+      let styled;
+      try {
+        styled = fn(baseText);
+      } catch {
+        styled = baseText;
+      }
+      const row = document.createElement('div');
+      row.className = 'gf-gallery-row';
+      row.innerHTML = `
+        <div class="gf-gallery-meta">${key}</div>
+        <div class="gf-gallery-preview">${styled}</div>
+        <button class="gf-btn gf-gallery-copy-btn" data-style="${key}">
+          Copy
+        </button>
+      `;
+      galleryList.appendChild(row);
+    });
+  }
+
+  document.getElementById('gf-style-buttons').addEventListener('click', (e) => {
+    const btn = e.target.closest('.gf-style-btn');
+    if (!btn) return;
+    const style = btn.getAttribute('data-style');
+    if (!style || !textStyles[style]) return;
+
+    currentStyle = style;
+    document.querySelectorAll('.gf-style-btn').forEach(b => {
+      b.classList.toggle('gf-style-active', b === btn);
+    });
+
+    if (autoApplyCheckbox && autoApplyCheckbox.checked) {
+      const text = src.value || '';
+      const fn = textStyles[currentStyle];
+      if (fn) {
+        out.value = fn(text);
+      }
+    }
+  });
+
+  document.getElementById('gf-symbol-set-buttons').addEventListener('click', (e) => {
+    const btn = e.target.closest('.gf-symbol-set-btn');
+    if (!btn) return;
+    const set = btn.getAttribute('data-set');
+    if (!set || !symbolSets[set]) return;
+    currentSymbols = set;
+    document.querySelectorAll('.gf-symbol-set-btn').forEach(b => {
+      b.classList.toggle('gf-symbol-set-active', b === btn);
+    });
+    renderSymbols();
+  });
+
+  document.getElementById('gf-apply-style').addEventListener('click', () => {
+    const text = src.value || '';
+    const fn = textStyles[currentStyle];
+    if (!fn) return;
+    const styled = fn(text);
+    out.value = styled;
+    if (autoCopyCheckbox.checked) copyToClipboard(styled);
+  });
+
+  document.getElementById('gf-copy-plain').addEventListener('click', () => {
+    copyToClipboard(src.value || '');
+  });
+  document.getElementById('gf-copy-styled').addEventListener('click', () => {
+    copyToClipboard(out.value || '');
+  });
+  document.getElementById('gf-copy-html').addEventListener('click', () => {
+    copyToClipboard(htmlOut.value || '');
+  });
+
+  function setHtmlResult(html) {
+    htmlOut.value = html;
+    htmlPreview.innerHTML = html;
+    copyToClipboard(html);
+  }
+
+  document.getElementById('gf-html-rainbow').addEventListener('click', () => {
+    const html = composeEffects(src.value || '', [effectRainbowChar]);
+    setHtmlResult(html);
+  });
+
+  document.getElementById('gf-html-wave').addEventListener('click', () => {
+    const html = composeEffects(src.value || '', [effectWave]);
+    setHtmlResult(html);
+  });
+
+  document.getElementById('gf-html-rainbow-wave').addEventListener('click', () => {
+    const html = composeEffects(src.value || '', [effectRainbowChar, effectWave]);
+    setHtmlResult(html);
+  });
+
+  document.getElementById('gf-html-rainbow-word').addEventListener('click', () => {
+    const html = composeEffects(src.value || '', [effectRainbowWord]);
+    setHtmlResult(html);
+  });
+
+  document.getElementById('gf-html-outline').addEventListener('click', () => {
+    const html = composeEffects(src.value || '', [effectOutline]);
+    setHtmlResult(html);
+  });
+
+  document.getElementById('gf-html-shadow-rainbow').addEventListener('click', () => {
+    const html = composeEffects(src.value || '', [effectShadowRainbow]);
+    setHtmlResult(html);
+  });
+
+  document.getElementById('gf-html-typewriter').addEventListener('click', () => {
+    const html = composeEffects(src.value || '', [effectTypewriter]);
+    setHtmlResult(html);
+  });
+
+  document.getElementById('gf-clear').addEventListener('click', () => {
+    src.value = '';
+    out.value = '';
+    htmlOut.value = '';
+    htmlPreview.innerHTML = '';
+    renderGallery();
+  });
+
+  if (galleryList) {
+    galleryList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.gf-gallery-copy-btn');
+      if (!btn) return;
+      const style = btn.getAttribute('data-style');
+      const fn = textStyles[style];
+      if (!fn) return;
+      const text = src.value || '';
+      const styled = fn(text);
+      copyToClipboard(styled);
+    });
+  }
+
+  document.querySelectorAll('.gf-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-tab');
+      document.querySelectorAll('.gf-tab').forEach(t => {
+        t.classList.toggle('gf-tab-active', t === tab);
+      });
+      document.querySelectorAll('.gf-tab-panel').forEach(panel => {
+        panel.classList.toggle(
+          'gf-tab-panel-active',
+          panel.getAttribute('data-panel') === target
+        );
+      });
+    });
+  });
+
+  function isMod(e) { return e.ctrlKey || e.metaKey; }
+
+  document.addEventListener('keydown', (e) => {
+    const tag = e.target.tagName.toLowerCase();
+    const inTextInput =
+      tag === 'textarea' || (tag === 'input' && e.target.type === 'text');
+    const plainTyping = inTextInput && !e.altKey && !e.ctrlKey && !e.metaKey;
+    if (plainTyping) return;
+
+    if (isMod(e) && e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('gf-apply-style').click();
+      return;
+    }
+
+    if (isMod(e) && e.shiftKey && (e.key === 'r' || e.key === 'R')) {
+      e.preventDefault();
+      document.getElementById('gf-html-rainbow').click();
+      return;
+    }
+
+    if (isMod(e) && e.shiftKey && (e.key === 'w' || e.key === 'W')) {
+      e.preventDefault();
+      document.getElementById('gf-html-wave').click();
+      return;
+    }
+
+    if (isMod(e) && !e.shiftKey && !e.altKey) {
+      const k = e.key.toLowerCase();
+      let styleKey = null;
+      if (k === 'b') styleKey = 'bold';
+      if (k === 'i') styleKey = 'cursive';
+      if (k === 'm') styleKey = 'monospace';
+      if (k === 'u') styleKey = 'bubble';
+      if (k === 'c') styleKey = 'cursed';
+      if (k === 'g') styleKey = 'glitch';
+      if (k === 'v') styleKey = 'voidrunic';
+
+      if (styleKey && textStyles[styleKey]) {
+        e.preventDefault();
+        const btn = document.querySelector(`.gf-style-btn[data-style="${styleKey}"]`);
+        if (btn) btn.click();
+      }
+    }
+
+    if (e.altKey && !isMod(e)) {
+      if (e.key === '1') {
+        e.preventDefault();
+        document.querySelector('.gf-tab[data-tab="styled"]').click();
+        return;
+      }
+      if (e.key === '2') {
+        e.preventDefault();
+        document.querySelector('.gf-tab[data-tab="html"]').click();
+        return;
+      }
+      if (e.key === '3') {
+        e.preventDefault();
+        document.querySelector('.gf-tab[data-tab="gallery"]').click();
+        return;
+      }
+    }
+  });
+
+  function applyTheme(theme) {
+    const body = document.body;
+    body.classList.remove(
+      'gf-theme-wave',
+      'gf-theme-midnight',
+      'gf-theme-neon',
+      'gf-theme-sakura',
+      'gf-theme-terminal'
+    );
+    if (!THEMES.includes(theme)) {
+      theme = 'wave';
+    }
+    body.classList.add('gf-theme-' + theme);
+  }
+
+  function loadTheme() {
+    let theme = 'wave';
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved && THEMES.includes(saved)) {
+        theme = saved;
+      }
+    } catch {}
+    applyTheme(theme);
+    if (themeSelect) {
+      themeSelect.value = theme;
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {}
+  }
+
+  if (themeSelect) {
+    themeSelect.addEventListener('change', () => {
+      const val = themeSelect.value;
+      const theme = THEMES.includes(val) ? val : 'wave';
+      applyTheme(theme);
+      saveTheme(theme);
+    });
+  }
+
+  (function setupGlobeBackground() {
+    const canvas = document.getElementById('gf-globe-bg');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      let w = window.innerWidth || document.documentElement.clientWidth || 800;
+      let h = window.innerHeight || document.documentElement.clientHeight || 600;
+      canvas.width = w;
+      canvas.height = h;
+    }
+    window.addEventListener('load', resize);
+    window.addEventListener('resize', resize);
+    resize();
+
+    const spherePoints = [];
+    const rings = 14;
+    const segments = 24;
+    let sphereRadius = 0;
+
+    function buildSphere() {
+      spherePoints.length = 0;
+      const w = canvas.width;
+      const h = canvas.height;
+      sphereRadius = Math.max(w, h) * 0.8;
+      for (let i = 0; i <= rings; i++) {
+        const v = i / rings * Math.PI - Math.PI / 2;
+        const cosV = Math.cos(v);
+        const sinV = Math.sin(v);
+        for (let j = 0; j < segments; j++) {
+          const u = j / segments * Math.PI * 2;
+          const x = sphereRadius * cosV * Math.cos(u);
+          const y = sphereRadius * sinV;
+          const z = sphereRadius * cosV * Math.sin(u);
+          spherePoints.push({ x, y, z, ring: i, seg: j });
+        }
+      }
+    }
+    buildSphere();
+    window.addEventListener('resize', buildSphere);
+
+    function project3D(p, cx, cy) {
+      const dist = 500;
+      const scale = dist / (dist + p.z);
+      return { x: cx + p.x * scale, y: cy + p.y * scale };
+    }
+
+    let angle = 0;
+
+    function draw() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      angle += 0.002;
+
+      const sinY = Math.sin(angle);
+      const cosY = Math.cos(angle);
+
+      const projected = [];
+      for (const p of spherePoints) {
+        const x = p.x * cosY - p.z * sinY;
+        const z = p.x * sinY + p.z * cosY;
+        const y = p.y;
+        projected.push({ proj: project3D({ x, y, z }, cx, cy), ring: p.ring, seg: p.seg });
+      }
+
+      ctx.strokeStyle = 'rgba(47, 111, 143, 0.45)';
+      ctx.lineWidth = 1;
+
+      for (let i = 0; i <= rings; i++) {
+        ctx.beginPath();
+        for (let j = 0; j < segments; j++) {
+          const idx = i * segments + j;
+          const { proj } = projected[idx];
+          if (j === 0) ctx.moveTo(proj.x, proj.y);
+          else ctx.lineTo(proj.x, proj.y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      for (let j = 0; j < segments; j++) {
+        ctx.beginPath();
+        for (let i = 0; i <= rings; i++) {
+          const idx = i * segments + (j % segments);
+          const { proj } = projected[idx];
+          if (i === 0) ctx.moveTo(proj.x, proj.y);
+          else ctx.lineTo(proj.x, proj.y);
+        }
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  })();
+
+  (function setupPanelMatrix() {
+    const canvas = document.getElementById('gf-matrix-panel');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      const panel = document.querySelector('.gf-panel');
+      let w = panel ? panel.clientWidth : 800;
+      let h = panel ? panel.clientHeight : 360;
+      if (!w) w = 800;
+      if (!h) h = 360;
+      canvas.width = w;
+      canvas.height = h;
+    }
+    window.addEventListener('load', resize);
+    window.addEventListener('resize', resize);
+    resize();
+
+    const chars = 'ᚨᛒᛉᛞᛟᚹᚾᚱᛗᛖ₳₱₲₮₦₭₤₵₪₩₯';
+    const fontSize = 14;
+    const speed = 0.25;
+    let columns = Math.floor(canvas.width / fontSize);
+    let drops = new Array(columns).fill(0);
+    let glyphs = new Array(columns).fill('');
+
+    function draw() {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.fillStyle = 'rgba(7, 24, 41, 0.32)';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = 'rgba(226, 167, 102, 0.75)';
+      ctx.font = fontSize + 'px monospace';
+
+      columns = Math.floor(w / fontSize);
+      if (drops.length !== columns) {
+        drops = new Array(columns).fill(0);
+        glyphs = new Array(columns).fill('');
+      }
+
+      for (let i = 0; i < columns; i++) {
+        if (!glyphs[i]) {
+          glyphs[i] = chars[Math.floor(Math.random() * chars.length)];
+        }
+
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+        ctx.fillText(glyphs[i], x, y);
+
+        if (y > h && Math.random() > 0.975) {
+          drops[i] = 0;
+          glyphs[i] = '';
+        } else {
+          const oldRow = drops[i];
+          const newRow = drops[i] + speed;
+          drops[i] = newRow;
+          if (Math.floor(newRow) !== Math.floor(oldRow)) {
+            glyphs[i] = chars[Math.floor(Math.random() * chars.length)];
+          }
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  })();
+
+  renderSymbols();
+  renderGallery();
+  loadTheme();
+</script>
+</body>
+</html>
